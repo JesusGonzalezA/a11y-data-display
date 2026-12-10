@@ -11,22 +11,21 @@ review locally; the agent leaves every affected surface ready to inspect.
 
 ## Workflow
 
-1. Inspect the diff and list every affected example page and course slide.
-   Reuse the slugs in `src/examples/exampleRegistry.ts` and the slide headings
-   already present in the repository. Completion means the author can identify
-   every changed rendered surface without reconstructing the diff.
+1. Inspect the diff and list every affected course slide or portal/content surface.
+   Reuse the slide headings already present in the repository and any external
+   example slugs in `src/lessons/lessonRegistry.ts`. Completion means the author
+   can identify every changed rendered surface without reconstructing the diff.
 2. Build the app with the commands declared in `package.json`. The same Vite app
    serves the index at `/`, slides at `/diapositivas/` (`#/modulo-N`,
-   `#/leccion-N-M`), examples at `/ejemplos/<slug>` with `?arreglo=1` for the
-   fixed state, and Markdown content at `/contenido/`.
-3. Confirm that each affected example page opens in both states, that the floating
-   tool switches between them ("Con barreras" / "Arreglada"), and that
-   "Explicación" numbers every fix listed in its definition and points at it when
-   opened. Confirm that every affected slide is reachable in teaching
-   order. Render every changed slide at the review viewport and confirm that all
+   `#/leccion-N-M`), and Markdown content at `/contenido/`. The examples live
+   externally at `https://weaaare.github.io/curso-presentacion-de-datos-accesible/`
+   (`/<slug>/` and `/<slug>/arreglo/`).
+3. Confirm that every affected slide is reachable in teaching order, and that any
+   links to external example pages resolve cleanly (`exampleUrl(slug, fixed)`).
+   Render every changed slide at the review viewport and confirm that all
    visible content and links remain inside the slide canvas without clipping or
    overlap. Leave those surfaces running when the author is actively reviewing them.
-4. Return the affected example routes and slide positions in the task handoff so the
+4. Return the affected routes and slide positions in the task handoff so the
    author can open them locally without reconstructing the diff.
 5. Add one concise PR validation line that marks the author's manual visual review
    as pending or completed. Keep route inventories out of the PR and preserve the
@@ -46,8 +45,7 @@ review locally; the agent leaves every affected surface ready to inspect.
 
 ## Completion criteria
 
-- Every changed example is mapped to an `/ejemplos/<slug>` route.
-- Every changed course slide is included in teaching order.
+- Every changed course slide or local surface is included in teaching order.
 - Every changed slide fits the review viewport without clipped or overlapping
   content.
 - The app builds successfully.

@@ -4,15 +4,15 @@
 
 | Lección | Persona y tarea | Errores → solución | Ejemplo |
 | --- | --- | --- | --- |
-| [2.1 Iconografía: significado y nombre accesible](./02.01-iconografia-y-nombre-accesible/README.md) | Elena (lector) revisa sus envíos | Estado solo con color, ilustración con `alt`, botones sin nombre → texto, `alt=""`, `aria-label` | `envios` |
-| [2.2 Tooltip: ayuda contextual y límites](./02.02-tooltip/README.md) | Andrés (teclado) ordena su correo | Tooltip solo con ratón, no descartable, ayuda esencial escondida → foco, Escape, texto visible | `correo` |
+| [2.1 Iconografía: significado y nombre accesible](./02.01-iconografia-y-nombre-accesible/README.md) | Elena (lector) revisa sus envíos | Estado solo con color, ilustración con `alt`, botones sin nombre → texto, `alt=""`, `aria-label` | [`envios`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/envios/) |
+| [2.2 Tooltip: ayuda contextual y límites](./02.02-tooltip/README.md) | Andrés (teclado) ordena su correo | Tooltip solo con ratón, no descartable, ayuda esencial escondida → foco, Escape, texto visible | [`correo`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/correo/) |
 
 ## Materiales
 
-| Material | Ruta local (`pnpm dev`) |
+| Material | Dirección |
 | --- | --- |
 | Diapositivas | `/diapositivas/#/modulo-2` |
-| Ejemplos | `/ejemplos/#modulo-2` |
+| Ejemplos | [weaaare.github.io/curso-presentacion-de-datos-accesible/#module-2](https://weaaare.github.io/curso-presentacion-de-datos-accesible/#module-2) |
 | Contenido | `/contenido/modulo-2` y `/contenido/<lección>` |
 | Notas del presentador | `/contenido/<lección>/presentador` |
 

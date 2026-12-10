@@ -58,4 +58,4 @@
 - Debe existir en el DOM antes de cambiar su texto
 - Visible: también útil para Lucía o quien vuelve a la página
 - No mover el foco a la tabla ni a la primera fila: Andrés quiere poder invertir con otra pulsación
-- [Ejemplo: lector activo · ordenar por nombre · escuchar el mensaje · «Explicación»]
+- [Ejemplo: lector activo · ordenar por nombre · escuchar el mensaje]

@@ -35,7 +35,7 @@
 - Alternativa: `aria-activedescendant`; no la usamos aquí
 - Un `tabindex="0"`, diecinueve `-1`
 - Las horas ocupadas también reciben foco (`aria-disabled`), para no dejar huecos en el recorrido
-- [Ejemplo: «Arreglada» · Tab · Tab · Mayús+Tab]
+- [Ejemplo: abrir «Arreglada: reservar una pista» · Tab · Tab · Mayús+Tab]
 
 ## 6. Error · Las flechas no hacen nada
 
@@ -59,4 +59,4 @@
 
 - Texto corto, antes del grid · `aria-describedby` lo une
 - > «Si capturas una tecla, explícalo.»
-- [Ejemplo: lector activo · entrar en el grid y escuchar la descripción · «Explicación»]
+- [Ejemplo: lector activo · entrar en el grid y escuchar la descripción]

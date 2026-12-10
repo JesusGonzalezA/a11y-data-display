@@ -1,6 +1,6 @@
 # 2.1 Iconografía: significado y nombre accesible
 
-> Módulo 2 · Iconografía y ayuda contextual · ejemplo: `/ejemplos/envios`
+> Módulo 2 · Iconografía y ayuda contextual · ejemplo: [envios](https://weaaare.github.io/curso-presentacion-de-datos-accesible/envios/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/envios/arreglo/))
 
 ## Objetivo
 
@@ -28,8 +28,8 @@
   1. Simular deuteranopía en devtools (Rendering) y buscar la incidencia.
   2. Recorrer encabezados con el lector: ruido de la caja.
   3. Tab por los controles: «botón» sin nombre.
-  4. Pulsar **Arreglada** y repetir.
-- Código: `examples/ShipmentTracking/`.
+  4. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/envios/arreglo/) y repetir.
+- Código: [`src/examples/2.1-envios`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/2.1-envios).
 
 ## Conceptos clave
 
@@ -40,7 +40,7 @@
 
 ## Pruebas
 
-- Automatizadas (`ShipmentTracking.test.tsx`): sin arreglo, sin texto de estado y controles sin nombre; con arreglo, estados legibles, sin imágenes expuestas, nombres de controles, mensaje de copia y axe.
+- Automatizadas (`ShipmentTracking.test.tsx`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, sin texto de estado y controles sin nombre; con arreglo, estados legibles, sin imágenes expuestas, nombres de controles, mensaje de copia y axe.
 - Manuales pendientes: anuncio real con NVDA y VoiceOver; simulación de daltonismo; contraste de iconos en navegador.
 
 ## Fuentes

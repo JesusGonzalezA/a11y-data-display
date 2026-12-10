@@ -24,5 +24,5 @@
 - > «Cuanto más interactivo, más responsabilidad: cada tecla que capturas tienes que explicarla.»
 - Índice del servidor: por módulo → diapositivas, ejemplos, contenido
 - Diapositivas: la teoría · ejemplos: para probar y repetir · contenido: resumen y fuentes
-- En cada ejemplo: «Con barreras», «Arreglada» y «Explicación»
+- En cada ejemplo: versión «Con barreras» y versión «Arreglada», sin barras del curso
 - Recomendar probar los ejemplos con teclado y con un lector de pantalla (NVDA, VoiceOver)

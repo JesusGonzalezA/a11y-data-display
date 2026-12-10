@@ -1,6 +1,6 @@
 # 5.2 Navegación por celdas y gestión del foco
 
-> Módulo 5 · Patrón grid · ejemplo: `/ejemplos/pistas`
+> Módulo 5 · Patrón grid · ejemplo: [pistas](https://weaaare.github.io/curso-presentacion-de-datos-accesible/pistas/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/pistas/arreglo/))
 
 ## Objetivo
 
@@ -26,9 +26,9 @@
 - Página: reserva de pistas de Pádel La Red.
 - Demo:
   1. Con barreras: Tab hasta las 12:00; probar las flechas.
-  2. Pulsar **Arreglada**: Tab entra, flechas, Fin, Ctrl+Inicio, bordes.
+  2. [Versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/pistas/arreglo/): Tab entra, flechas, Fin, Ctrl+Inicio, bordes.
   3. Tab sale a «Ver mis reservas»; Mayús+Tab vuelve a la misma celda.
-- Código: `examples/CourtBooking/` y `../gridKeys.ts`.
+- Código: [`src/examples/5.2-pistas`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/5.2-pistas) y [`gridKeys.ts`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/blob/main/src/examples/gridKeys.ts).
 
 ## Conceptos clave
 
@@ -40,7 +40,7 @@
 
 ## Pruebas
 
-- Automatizadas (`CourtBooking.test.tsx`, `gridKeys.test.ts`): sin arreglo, 20 botones sin `tabindex` y flechas sin efecto; con arreglo, un solo `tabindex="0"`, flechas, Inicio, Fin, Ctrl+Inicio/Fin, límites, salida y regreso con Tab, hora ocupada no elegible y axe.
+- Automatizadas (`CourtBooking.test.tsx` y `gridKeys.test.ts`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, 20 botones sin `tabindex` y flechas sin efecto; con arreglo, un solo `tabindex="0"`, flechas, Inicio, Fin, Ctrl+Inicio/Fin, límites, salida y regreso con Tab, hora ocupada no elegible y axe.
 - Manuales pendientes: modo foco y anuncio de cabeceras con NVDA, JAWS y VoiceOver; foco visible; Fn+flechas en Mac.
 
 ## Fuentes

@@ -17,13 +17,10 @@ con valores y fuentes, está en [`DESIGN.md`](../../../DESIGN.md).
 | Tokens (color, tipografía, forma, foco) | `src/brand/tokens.css` |
 | Logotipo | `src/brand/BrandMark.tsx` (`<BrandMark />`) |
 | Diapositivas | `src/styles.css`, `src/slides/CourseSlides.tsx`, `src/slides/parts.tsx` |
-| Portal, contenido e índice de ejemplos | `src/portal/portal.css`, `src/content/content.css`, `src/examples/examples-index.css` |
-| Base de las páginas de ejemplo | `src/examples/example-base.css` |
-| Herramienta flotante | `src/examples/example-devtools.css` (paleta propia en negativo) |
+| Portal y contenido | `src/portal/portal.css`, `src/content/content.css` |
 
 Usa siempre las variables de `tokens.css`. Un valor de color, radio o sombra
-escrito a mano solo es válido para el acento ficticio de una página de ejemplo o
-dentro de la herramienta flotante, que está aislada.
+escrito a mano solo es válido para el acento ficticio de una página de ejemplo.
 
 ## Pasos
 
@@ -64,14 +61,11 @@ dentro de la herramienta flotante, que está aislada.
    **Completado cuando:** la superficie no introduce un componente nuevo que ya
    exista en `DESIGN.md` §5 con otro aspecto.
 
-5. **Protege las barreras de los ejemplos.** Cada página de ejemplo es una marca
-   ficticia con el lenguaje de weAAAre y un `--page-accent` pastel propio, como la
-   tienda de la web de Halloween de weAAAre. Las reglas que crean la barrera
-   (`--barrier`, `--no-focus`, `--sold-out`, `--reversed`…) se conservan tal cual;
-   no añadas un estilo con más especificidad que las anule (por ejemplo, un
-   `:focus-visible` propio de un botón en una página cuya barrera es el foco).
-   **Completado cuando:** la página sin arreglo sigue mostrando la barrera, la
-   versión arreglada la corrige y los tests del ejemplo pasan.
+5. **Protege las barreras de los ejemplos.** Las páginas de ejemplo (en el
+   repositorio externo `weAAAre/curso-presentacion-de-datos-accesible`) son
+   marcas ficticias con el lenguaje de weAAAre y un acento propio. Si se editan
+   textos o referencias en el curso, conserva fielmente el comportamiento real de
+   sus versiones con barreras y arregladas.
 
 6. **Cumple los requisitos de accesibilidad del sistema** (`DESIGN.md` §4):
    objetivos de 44 px fuera de las frases, separación generosa entre bloques,

@@ -16,13 +16,7 @@ src/lessons/
 │   └── 01.01-nombre-de-la-leccion/
 │       ├── README.md
 │       ├── presenter.md
-│       ├── slides.tsx
-│       └── examples/
-│           └── ExampleName/
-│               ├── ExampleName.tsx
-│               ├── ExampleName.example.ts
-│               ├── example-name.css
-│               └── ExampleName.test.tsx
+│       └── slides.tsx
 └── 02-nombre-del-modulo/
 ```
 
@@ -58,8 +52,9 @@ no al revés:
    y ambos cuentan la misma lección en el mismo orden. Si una slide se elimina o se
    reordena, su apartado se elimina o se renumera en el mismo cambio.
 4. **Diseña las superficies ejecutables.** Elige para cada barrera la página real
-   donde aparecería con más naturalidad y define qué arreglos la corrigen. Implementa
-   la página, su definición y sus tests después de que ese límite sea explícito.
+   donde aparecería con más naturalidad y define qué arreglos la corrigen. Las
+   páginas de ejemplo viven en el repositorio externo
+   `weAAAre/curso-presentacion-de-datos-accesible` y se enlazan desde este curso.
    **Completado cuando:** cada nombre describe un componente o un escenario, pero no
    mezcla ambos papeles.
 5. **Valida la lección completa.** Comprueba contenido, slides, guion, ejemplos,
@@ -88,10 +83,10 @@ añadir slides de tipo «Lección» con conceptos previos y cerrar con un «Resu
   `solucion` o `neutral`) y `ExampleLinks`. La primera slide es de tipo
   `leccion` y su título es el nombre completo de la lección. Cada título nombra
   el concepto o el error concreto en lenguaje cotidiano. El texto de error dice
-  «Qué le pasa a <persona>». El código reproduce el antes y el después de la
-  definición del ejemplo. `ExampleLinks` recibe la tarea en
-  minúscula («revisar los envíos») y rotula los dos enlaces con los nombres del
-  botón flotante: «Con barreras: …» y «Arreglada: …». Cada texto de una slide es
+  «Qué le pasa a <persona>». El código reproduce el antes y el después de los
+  ejemplos del repositorio externo. `ExampleLinks` recibe la tarea en
+  minúscula («revisar los envíos») y rotula los dos enlaces a la web externa:
+  «Con barreras: …» y «Arreglada: …». Cada texto de una slide es
   una frase corta con una sola idea; como máximo tres viñetas por slide. **Nunca muestres tiempos en las slides.**
 - `presenter.md`: guía para presentar, no texto para leer. Por cada slide, un
   apartado `## N. Título` con palabras clave en viñetas, frases importantes como
@@ -99,41 +94,27 @@ añadir slides de tipo «Lección» con conceptos previos y cerrar con un «Resu
   cabecera puede indicar la duración aproximada y la demo.
 - `README.md`: resumen esquemático con estas secciones: Objetivo, Situación,
   Errores comunes → solución (tabla error / qué le pasa / solución), Ejemplo
-  (página, pasos de la demo, código), Conceptos clave, Pruebas (automatizadas y
-  manuales pendientes) y Fuentes. Sin prosa larga ni duplicar las slides.
-- `examples/`: páginas de ejemplo de la lección.
-- `*.example.ts`: definición de la página (slug, lección, título, pasos para
-  probarla y lista de barreras con dónde, qué pasa, cómo se arregla y código
-  antes/después). Se registra una vez en
-  `src/examples/exampleRegistry.ts`, en el orden del curso.
-- `*.test.tsx`: comportamiento, semántica accesible y teclado de la página con y sin
-  arreglo.
+  (página, pasos de la demo, enlace al código en el repositorio externo),
+  Conceptos clave, Pruebas (automatizadas en el repositorio externo y manuales
+  pendientes) y Fuentes. Sin prosa larga ni duplicar las slides.
 
 Las lecciones de introducción y cierre (1.1, 1.2 y 5.4) no tienen persona ni
 ejemplo: usan slides `leccion` y `resumen`.
 
-## Páginas de ejemplo
+## Páginas de ejemplo externas
 
-Cada ejemplo es una página simple y creíble de un sitio distinto (tienda, receta,
-noticia…), elegido porque la barrera aparece ahí con naturalidad. La aplicación
-la sirve en `/ejemplos/<slug>`; `?arreglo=1` la abre con el arreglo aplicado.
+Cada ejemplo vive en `weAAAre/curso-presentacion-de-datos-accesible` y es una
+página simple y creíble de un sitio distinto (tienda, receta, noticia…), elegido
+porque la barrera aparece ahí con naturalidad. Se despliegan en GitHub Pages en
+`https://weaaare.github.io/curso-presentacion-de-datos-accesible/`:
 
-- La página recibe `fixed: boolean` y muestra por defecto la barrera. No incluye
-  rótulos didácticos: la herramienta flotante del curso explica el cambio.
-- Marca con `data-fix="<id>"` cada elemento que cambia, en ambos estados, para que
-  «Explicación» lo numere. Cada `id` corresponde a un arreglo de la definición.
-- La herramienta tiene tres botones: «Con barreras» y «Arreglada» eligen la
-  versión; «Explicación» abre los pasos para probar y la lista de barreras. Abrir
-  una barrera la señala en la página.
-- `steps` son de dos a cuatro pasos cortos, uno por acción, en imperativo.
-- Cada arreglo se titula con la barrera en lenguaje cotidiano (el mismo título que
-  su slide de error) y la explica en tres textos de una o dos frases: `where`
-  (dónde), `problem` (qué pasa y a quién) y `solution` (cómo se arregla). Muestra
-  el código antes y después con los mismos detalles que la página.
-- Las barreras se acotan al bloque BEM de la página; nunca afectan a la
-  herramienta flotante ni capturan el teclado de forma real.
-- La herramienta flotante no añade encabezados ni regiones, para no alterar lo que
-  revelan lectores, bookmarklets o Accessibility Insights.
+- `<slug>/`: versión con barreras, sin barras ni avisos del curso en pantalla.
+- `<slug>/arreglo/`: la misma web ya arreglada.
+- `#module-N`: sección del módulo en la portada de ejemplos (módulos 2–5).
+
+Las rutas y el tipo `ExampleSlug` se centralizan en `src/routes.ts` (`exampleUrl`,
+`examplesModuleUrl`, `examplesBase`). Cada lección práctica registra su `example`
+(`slug` y `name`) en `src/lessons/lessonRegistry.ts`.
 
 ## Slides continuas y superficies del servidor
 
@@ -145,11 +126,10 @@ lección (`#/leccion-N-M`) y la etiqueta «Lección N.M · Título»; no contien
 contenido de lecciones. Una lección no importa `lessonRegistry` (dependencia
 circular).
 
-El servidor ofrece cuatro superficies (rutas en `src/routes.ts`):
+El servidor ofrece tres superficies locales (rutas en `src/routes.ts`):
 
-- `/`: índice; por módulo y lección enlaza diapositivas, ejemplos y contenido.
+- `/`: índice; por módulo y lección enlaza diapositivas, ejemplos externos y contenido.
 - `/diapositivas/`: la presentación.
-- `/ejemplos/`: páginas de ejemplo, agrupadas por módulo (`#modulo-N`).
 - `/contenido/`: Markdown del repositorio (`modulo-N`, `N.M`, `N.M/presentador`).
 
 `src/lessons/slides.test.tsx` valida todas las slides: tipo y título, axe,
@@ -158,40 +138,23 @@ ausencia de tiempos.
 
 ## Reglas de colocación
 
-1. Coloca una página de ejemplo, su definición y sus tests dentro de la lección que la enseña.
+1. Mantén las páginas de ejemplo y sus tests en el repositorio externo
+   `weAAAre/curso-presentacion-de-datos-accesible`, y enlázalas mediante
+   `src/routes.ts` y `src/lessons/lessonRegistry.ts`.
 2. Reutiliza un módulo desde otra lección solo cuando sea realmente compartido; entonces
    muévelo a un módulo común explícito y documenta su interfaz.
-3. Registra cada página de ejemplo una sola vez en `src/examples/exampleRegistry.ts`.
-4. No dupliques el contenido completo en Markdown y slides: el primero desarrolla, las
+3. No dupliques el contenido completo en Markdown y slides: el primero desarrolla, las
    segundas sintetizan.
-5. Usa nombres de carpetas estables, numerados y sin espacios ni tildes.
-6. Nombra los componentes por el concepto o elemento que enseñan. Usa `Form`,
-   `TextField`, `TextArea` o `SubmitButton`, no prefijos de cualidad como
-   `Accessible` o `A11y`. Separa las composiciones completas como ejemplos con
-   nombre de escenario, por ejemplo `BasicForm`, y documéntalas fuera de la
-   lista de componentes reutilizables.
-7. Escribe los estilos de los ejemplos con BEM: cada componente define un
-   bloque y expresa sus partes y variantes mediante elementos y modificadores.
-8. Mantén una correspondencia uno a uno entre los apartados de `presenter.md` y
+4. Usa nombres de carpetas estables, numerados y sin espacios ni tildes.
+5. Mantén una correspondencia uno a uno entre los apartados de `presenter.md` y
    las slides. Cuando una acotación abra un ejemplo, incluye en esa misma slide
-   un enlace directo con `exampleUrl(slug, fixed)` y nombre descriptivo.
-9. Da a cada página de ejemplo una identidad propia y creíble para su sitio
-   (nombre, acento pastel, contenido) dibujada con el lenguaje visual de weAAAre
-   que define la skill `weaaare-brand`, con un foco inequívoco salvo cuando el foco
-   sea la barrera. La herramienta flotante mantiene un aspecto propio de devtools,
-   distinto de la página.
-10. Representa las affordances comunes como aparecerían en producto. Por ejemplo,
-    usa un SVG decorativo en un botón de icono y conserva el nombre y el estado
-    accesibles; evita indicadores pedagógicos ajenos a una interfaz real.
-11. Da a cada página un título de documento como lo tendría la web real y usa el
-    número y el título de la lección del mapa del curso en su definición.
+   un enlace directo con `ExampleLinks` o `exampleUrl(slug, fixed)` y nombre descriptivo.
 
 ## Checklist de finalización
 
 - [ ] La lección está bajo el módulo numerado correcto.
-- [ ] El README del módulo y el README de la lección describen la ubicación actual.
-- [ ] El README permite instalar, ejecutar y reconocer los componentes y sus
-      consideraciones de accesibilidad sin duplicar el guion.
+- [ ] El README del módulo y el README de la lección describen la ubicación actual y enlazan al despliegue y código externos.
+- [ ] El README permite reconocer los conceptos y sus consideraciones de accesibilidad sin duplicar el guion.
 - [ ] La tarea de la persona, el orden de descubrimiento y lo que queda para
       lecciones posteriores están definidos antes de los detalles técnicos.
 - [ ] `presenter.md` y `slides.tsx` existen cuando la lección está preparada.
@@ -209,12 +172,10 @@ ausencia de tiempos.
 - [ ] Las slides retiradas o reordenadas tienen el mismo cambio reflejado en el
       guion del presentador, incluidos sus números y acotaciones.
 - [ ] Cada salto a un ejemplo indicado en el guion tiene un enlace directo a la
-      página en la slide correspondiente.
-- [ ] Cada ejemplo tiene página, definición y test co-localizados, y está en el
-      registro de ejemplos.
-- [ ] La lección está incluida una sola vez y en orden en `lessonRegistry.ts` y
-      aparece en el índice `/` con sus diapositivas, ejemplos y contenido.
-- [ ] Las páginas de ejemplo y slides afectadas quedan disponibles para la
-      revisión manual del autor, y la PR indica si esa revisión está pendiente
-      o completada.
+      página externa en la slide correspondiente.
+- [ ] La lección está incluida una sola vez y en orden en `lessonRegistry.ts` (con
+      su `example` si procede) y aparece en el índice `/` con sus diapositivas,
+      ejemplo externo y contenido.
+- [ ] Las slides afectadas quedan disponibles para la revisión manual del autor,
+      y la PR indica si esa revisión está pendiente o completada.
 - [ ] `pnpm test`, `pnpm lint` y `pnpm build` pasan.

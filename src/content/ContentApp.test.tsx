@@ -2,8 +2,10 @@ import { render, screen } from '@testing-library/react'
 import { axe } from 'jest-axe'
 import { describe, expect, it } from 'vitest'
 import { courseLessons, courseModules } from '../lessons/lessonRegistry'
+import { examplesModuleUrl, exampleUrl } from '../routes'
 import { ContentApp, contentPathFromPathname } from './ContentApp'
 import {
+  contentPages,
   findContentPage,
   repositoryUrl,
   resolveContentLink,
@@ -59,8 +61,28 @@ describe('Contenido del curso', () => {
     )
     expect(
       screen.getByRole('link', { name: /Seguimiento de envíos/ }),
-    ).toHaveAttribute('href', '/ejemplos/envios')
+    ).toHaveAttribute('href', exampleUrl('envios'))
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('enlaza los ejemplos del módulo solo cuando existen', () => {
+    const { unmount } = render(<ContentApp pathname="/contenido/modulo-2" />)
+    expect(
+      screen.getByRole('link', { name: 'Ejemplos del módulo' }),
+    ).toHaveAttribute('href', examplesModuleUrl(2))
+    unmount()
+
+    render(<ContentApp pathname="/contenido/modulo-1" />)
+    expect(
+      screen.queryByRole('link', { name: 'Ejemplos del módulo' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('no conserva enlaces antiguos a ejemplos locales en los Markdown', () => {
+    for (const page of contentPages) {
+      expect(page.markdown, page.file).not.toContain('/ejemplos/')
+      expect(page.markdown, page.file).not.toContain('?arreglo=1')
+    }
   })
 
   it('avisa cuando el contenido no existe', () => {

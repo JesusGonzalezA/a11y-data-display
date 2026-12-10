@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { exampleUrl } from '../examples/exampleUrl'
 import { type PersonaId, personas } from '../personas'
+import { type ExampleSlug, exampleUrl } from '../routes'
 import { type CodeLanguage, guessLanguage, highlight } from './highlight'
 
 /**
@@ -100,10 +100,16 @@ export function Code({
 }
 
 /**
- * Enlaces a la página de ejemplo. La misma tarea se prueba en las dos
- * versiones, con los nombres que usa el botón flotante del ejemplo.
+ * Enlaces a las dos versiones de la web de ejemplo externa: con barreras y
+ * arreglada.
  */
-export function ExampleLinks({ slug, task }: { slug: string; task: string }) {
+export function ExampleLinks({
+  slug,
+  task,
+}: {
+  slug: ExampleSlug
+  task: string
+}) {
   return (
     <p className="example-links">
       <a

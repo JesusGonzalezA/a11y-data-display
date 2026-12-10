@@ -1,6 +1,6 @@
 # 5.1 Cuándo elegir una tabla y cuándo un grid
 
-> Módulo 5 · Patrón grid · ejemplo: `/ejemplos/horario`
+> Módulo 5 · Patrón grid · ejemplo: [horario](https://weaaare.github.io/curso-presentacion-de-datos-accesible/horario/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/horario/arreglo/))
 
 ## Objetivo
 
@@ -26,8 +26,8 @@
 - Demo:
   1. Tab desde el menú hasta «Reservar una clase», contando pulsaciones.
   2. Con el lector, entrar en la tabla y pulsar las flechas.
-  3. Pulsar **Arreglada** y repetir.
-- Código: `examples/ClassTimetable/`.
+  3. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/horario/arreglo/) y repetir.
+- Código: [`src/examples/5.1-horario`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/5.1-horario).
 
 ## Conceptos clave
 
@@ -38,7 +38,7 @@
 
 ## Pruebas
 
-- Automatizadas (`ClassTimetable.test.tsx`): sin arreglo, rol `grid`, 16 celdas con `tabindex="0"` y flechas sin efecto; con arreglo, rol `table`, ningún `tabindex`, Tab llega al enlace y axe.
+- Automatizadas (`ClassTimetable.test.tsx`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, rol `grid`, 16 celdas con `tabindex="0"` y flechas sin efecto; con arreglo, rol `table`, ningún `tabindex`, Tab llega al enlace y axe.
 - Manuales pendientes: anuncio del rol y cambio de modo con NVDA, JAWS y VoiceOver.
 
 ## Fuentes

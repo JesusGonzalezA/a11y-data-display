@@ -1,6 +1,6 @@
 # 4.3 Tabla ordenable: controles y dirección de ordenación
 
-> Módulo 4 · Tablas accesibles · ejemplo: `/ejemplos/carrera`
+> Módulo 4 · Tablas accesibles · ejemplo: [carrera](https://weaaare.github.io/curso-presentacion-de-datos-accesible/carrera/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/carrera/arreglo/))
 
 ## Objetivo
 
@@ -27,8 +27,8 @@
 - Demo:
   1. Intentar ordenar por nombre con Tab y Enter.
   2. Con el lector, escuchar el encabezado «Tiempo».
-  3. Pulsar **Arreglada**: ordenar con Enter, invertir con Espacio, escuchar el mensaje.
-- Código: `examples/RaceResults/`.
+  3. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/carrera/arreglo/): ordenar con Enter, invertir con Espacio, escuchar el mensaje.
+- Código: [`src/examples/4.3-carrera`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/4.3-carrera).
 
 ## Conceptos clave
 
@@ -38,7 +38,7 @@
 
 ## Pruebas
 
-- Automatizadas (`RaceResults.test.tsx`): sin arreglo, sin botones ni `aria-sort` (aunque ordena con clic); con arreglo, Enter ordena, foco en el botón, un solo `aria-sort`, inversión con Espacio, mensaje de estado y axe.
+- Automatizadas (`RaceResults.test.tsx`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, sin botones ni `aria-sort` (aunque ordena con clic); con arreglo, Enter ordena, foco en el botón, un solo `aria-sort`, inversión con Espacio, mensaje de estado y axe.
 - Manuales pendientes: anuncio de `aria-sort` y del mensaje con NVDA, JAWS y VoiceOver.
 
 ## Fuentes

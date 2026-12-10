@@ -60,4 +60,4 @@
 - `dl` > `div` > `dt` + `dd` (el `div` envolvente es válido en HTML)
 - Orden del código = orden de lectura = significado
 - El soporte de `dl` varía: algunos lectores no anuncian «término»/«definición», pero el orden ya resuelve lo esencial
-- [Ejemplo: «Arreglada» · repetir con el lector · «Explicación»]
+- [Ejemplo: abrir «Arreglada: leer la ficha» · repetir con el lector]

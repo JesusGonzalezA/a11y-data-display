@@ -1,6 +1,6 @@
 # 4.4 Tabla con filtros: resultados y continuidad de la tarea
 
-> Módulo 4 · Tablas accesibles · ejemplo: `/ejemplos/empleo`
+> Módulo 4 · Tablas accesibles · ejemplo: [empleo](https://weaaare.github.io/curso-presentacion-de-datos-accesible/empleo/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/empleo/arreglo/))
 
 ## Objetivo
 
@@ -29,8 +29,8 @@
   1. Escribir «diseñadora»: el foco se va.
   2. Elegir Remoto: la etiqueta desaparece.
   3. «chef» + Remoto: tabla vacía.
-  4. Pulsar **Arreglada** y repetir con lector.
-- Código: `examples/JobBoard/`.
+  4. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/empleo/arreglo/) y repetir con lector.
+- Código: [`src/examples/4.4-empleo`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/4.4-empleo).
 
 ## Conceptos clave
 
@@ -41,7 +41,7 @@
 
 ## Pruebas
 
-- Automatizadas (`JobBoard.test.tsx`): sin arreglo, sin etiqueta, foco que salta y pierde letras, tabla vacía sin salida; con arreglo, nombres de campos, foco estable, recuento en `status`, mensaje sin resultados, «Quitar los filtros» con foco al buscador y axe.
+- Automatizadas (`JobBoard.test.tsx`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, sin etiqueta, foco que salta y pierde letras, tabla vacía sin salida; con arreglo, nombres de campos, foco estable, recuento en `status`, mensaje sin resultados, «Quitar los filtros» con foco al buscador y axe.
 - Manuales pendientes: anuncio del recuento con NVDA, JAWS y VoiceOver; frecuencia de anuncios al escribir rápido.
 
 ## Fuentes

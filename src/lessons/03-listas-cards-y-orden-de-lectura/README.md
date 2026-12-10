@@ -4,15 +4,15 @@
 
 | Lección | Persona y tarea | Errores → solución | Ejemplo |
 | --- | --- | --- | --- |
-| [3.1 Listas: expresar relaciones entre elementos](./03.01-listas/README.md) | Elena (lector) prepara una escapada | Párrafos, pasos en `div`, columnas separadas → `ul`, `ol`, `dl` | `casa-rural` |
-| [3.2 Cards: estructura, acciones y orden de lectura](./03.02-cards-y-orden-de-lectura/README.md) | Andrés (teclado) elige un curso | Sin encabezado, controles anidados, `order` → `h2`, enlace extendido, orden del DOM | `academia` |
+| [3.1 Listas: expresar relaciones entre elementos](./03.01-listas/README.md) | Elena (lector) prepara una escapada | Párrafos, pasos en `div`, columnas separadas → `ul`, `ol`, `dl` | [`casa-rural`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/casa-rural/) |
+| [3.2 Cards: estructura, acciones y orden de lectura](./03.02-cards-y-orden-de-lectura/README.md) | Andrés (teclado) elige un curso | Sin encabezado, controles anidados, `order` → `h2`, enlace extendido, orden del DOM | [`academia`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/academia/) |
 
 ## Materiales
 
-| Material | Ruta local (`pnpm dev`) |
+| Material | Dirección |
 | --- | --- |
 | Diapositivas | `/diapositivas/#/modulo-3` |
-| Ejemplos | `/ejemplos/#modulo-3` |
+| Ejemplos | [weaaare.github.io/curso-presentacion-de-datos-accesible/#module-3](https://weaaare.github.io/curso-presentacion-de-datos-accesible/#module-3) |
 | Contenido | `/contenido/modulo-3` y `/contenido/<lección>` |
 | Notas del presentador | `/contenido/<lección>/presentador` |
 

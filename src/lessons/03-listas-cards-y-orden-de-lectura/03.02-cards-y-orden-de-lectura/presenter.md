@@ -61,4 +61,4 @@
 - `order`, `row-reverse`, `grid-area`, `grid-auto-flow: dense`: cambian solo lo visual
 - Si de verdad hace falta otro orden visual en una pantalla, cambiar el DOM para esa vista
 - > «Si el CSS reordena, el teclado se desordena.»
-- [Ejemplo: «Arreglada» · Tab en ambas vistas · «Explicación»]
+- [Ejemplo: abrir «Arreglada: recorrer el catálogo» · Tab en ambas vistas]

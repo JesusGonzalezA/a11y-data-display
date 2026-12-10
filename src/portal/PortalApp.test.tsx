@@ -1,13 +1,12 @@
 import { render, screen, within } from '@testing-library/react'
 import { axe } from 'jest-axe'
 import { describe, expect, it } from 'vitest'
-import { exampleRegistry } from '../examples/exampleRegistry'
-import { exampleUrl } from '../examples/exampleUrl'
 import { courseModules } from '../lessons/lessonRegistry'
+import { examplesBase, examplesModuleUrl, exampleUrl } from '../routes'
 import { PortalApp } from './PortalApp'
 
 describe('Índice del curso', () => {
-  it('lleva a diapositivas, ejemplos y contenido de todo el curso', () => {
+  it('lleva a diapositivas, ejemplos externos y contenido de todo el curso', () => {
     render(<PortalApp />)
     expect(
       screen.getByRole('heading', {
@@ -19,7 +18,7 @@ describe('Índice del curso', () => {
       .getAllByRole('link')
       .map((link) => link.getAttribute('href'))
     expect(hrefs).toEqual(
-      expect.arrayContaining(['/diapositivas/', '/ejemplos/', '/contenido/']),
+      expect.arrayContaining(['/diapositivas/', examplesBase, '/contenido/']),
     )
   })
 
@@ -37,15 +36,20 @@ describe('Índice del curso', () => {
         .map((link) => link.getAttribute('href'))
       expect(hrefs).toContain(`/diapositivas/#/modulo-${module.number}`)
       expect(hrefs).toContain(`/contenido/modulo-${module.number}`)
+      const hasExamples = module.lessons.some((lesson) => lesson.example)
+      if (hasExamples) {
+        expect(hrefs).toContain(examplesModuleUrl(module.number))
+      } else {
+        expect(hrefs).not.toContain(examplesModuleUrl(module.number))
+      }
       for (const lesson of module.lessons) {
         const anchor = lesson.number.replace('.', '-')
         expect(hrefs).toContain(`/diapositivas/#/leccion-${anchor}`)
         expect(hrefs).toContain(`/contenido/${lesson.number}`)
         expect(hrefs).toContain(`/contenido/${lesson.number}/presentador`)
-        for (const example of exampleRegistry.filter(
-          ({ lesson: number }) => number === lesson.number,
-        ))
-          expect(hrefs).toContain(exampleUrl(example.slug))
+        if (lesson.example) {
+          expect(hrefs).toContain(exampleUrl(lesson.example.slug))
+        }
       }
     })
   })

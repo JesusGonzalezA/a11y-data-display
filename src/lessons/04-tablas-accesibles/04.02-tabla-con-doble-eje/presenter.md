@@ -32,7 +32,7 @@
 - Lector: al bajar anuncia la fila nueva («Permanencia») + dato · al cambiar de columna, la tarifa
 - Esquina vacía: `td` · un `th` vacío se anunciaría como encabezado sin texto
 - Alternativa: poner texto en la esquina («Característica») como `th scope="col"` si aporta
-- [Ejemplo: «Arreglada» · repetir el recorrido]
+- [Ejemplo: abrir «Arreglada: comparar las tarifas» · repetir el recorrido]
 
 ## 6. Error · Las celdas con icono se anuncian vacías
 
@@ -43,4 +43,4 @@
 
 - `visually-hidden` con «Incluida» / «No incluida»
 - Alternativa visible: «Sí» / «No» junto al icono, mejor para todas las personas si el diseño lo permite
-- [Ejemplo: fila Televisión con el lector · «Explicación»]
+- [Ejemplo: en la versión «Arreglada», fila Televisión con el lector]

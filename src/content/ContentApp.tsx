@@ -1,12 +1,12 @@
 import { Marked } from 'marked'
 import { useEffect, useMemo } from 'react'
 import { course } from '../course'
-import { exampleRegistry } from '../examples/exampleRegistry'
-import { exampleUrl } from '../examples/exampleUrl'
+import { courseLessons, courseModules } from '../lessons/lessonRegistry'
 import {
   contentBase,
   contentUrl,
-  examplesBase,
+  examplesModuleUrl,
+  exampleUrl,
   lessonAnchor,
   moduleAnchor,
   moduleContentPath,
@@ -53,14 +53,17 @@ function RelatedLinks({ page }: { page: ContentPage }) {
   const links: { href: string; label: string; current?: boolean }[] = []
   if (page.lessonNumber) {
     const number = page.lessonNumber
+    const lesson = courseLessons.find((item) => item.number === number)
     links.push(
       { href: slidesUrl(lessonAnchor(number)), label: 'Diapositivas' },
-      ...exampleRegistry
-        .filter((example) => example.lesson === number)
-        .map((example) => ({
-          href: exampleUrl(example.slug),
-          label: `Ejemplo: ${example.name}`,
-        })),
+      ...(lesson?.example
+        ? [
+            {
+              href: exampleUrl(lesson.example.slug),
+              label: `Ejemplo: ${lesson.example.name}`,
+            },
+          ]
+        : []),
       {
         href: contentUrl(number),
         label: 'Contenido',
@@ -73,16 +76,20 @@ function RelatedLinks({ page }: { page: ContentPage }) {
       },
     )
   } else if (page.moduleNumber) {
-    links.push(
-      {
-        href: slidesUrl(moduleAnchor(page.moduleNumber)),
-        label: 'Diapositivas del módulo',
-      },
-      {
-        href: `${examplesBase}#modulo-${page.moduleNumber}`,
-        label: 'Ejemplos del módulo',
-      },
+    const module = courseModules.find(
+      (item) => item.number === page.moduleNumber,
     )
+    const hasExamples = module?.lessons.some((lesson) => lesson.example)
+    links.push({
+      href: slidesUrl(moduleAnchor(page.moduleNumber)),
+      label: 'Diapositivas del módulo',
+    })
+    if (hasExamples) {
+      links.push({
+        href: examplesModuleUrl(page.moduleNumber),
+        label: 'Ejemplos del módulo',
+      })
+    }
   }
   if (page.moduleNumber && page.kind !== 'modulo')
     links.push({

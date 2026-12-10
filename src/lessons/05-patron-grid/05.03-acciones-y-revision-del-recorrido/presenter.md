@@ -37,7 +37,7 @@
 - Regla: misma columna, fila siguiente; si no hay, la anterior
 - Sin filas: foco al mensaje vacío (`tabindex="-1"`)
 - Mover el foco aquí sí está justificado: lo que tenía el foco ya no existe
-- [Ejemplo: «Arreglada» · dar de baja dos seguidas con Enter]
+- [Ejemplo: abrir «Arreglada: dar de baja una revista» · dar de baja dos seguidas con Enter]
 
 ## 7. Error · La baja no se confirma
 
@@ -48,7 +48,7 @@
 
 - `role="status"` visible · qué se ha hecho + cuántas quedan
 - Mismo patrón que ordenar (4.3) y filtrar (4.4)
-- [Ejemplo: lector activo · dar de baja · escuchar el mensaje · «Explicación»]
+- [Ejemplo: lector activo · dar de baja · escuchar el mensaje]
 
 ## 9. Resumen · Revisar el recorrido de un grid
 

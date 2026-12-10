@@ -66,4 +66,4 @@
 - Copiar es acción → `<button>`; descargar un archivo es ir a un recurso → `<a>`
 - Visual: añadir también un tooltip ayuda a quien ve el icono y no lo entiende → siguiente lección
 - > «Un control sin nombre es un control que no existe para quien no lo ve.»
-- [Ejemplo: «Arreglada» · repetir con el lector · «Explicación»]
+- [Ejemplo: abrir «Arreglada: revisar los envíos» · repetir con el lector]

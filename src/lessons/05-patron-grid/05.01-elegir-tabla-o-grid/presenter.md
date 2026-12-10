@@ -47,4 +47,4 @@
 - Sin rol: `table`, `caption`, `th scope` (módulo 4)
 - Pregunta de decisión: ¿la persona tiene que actuar en muchas celdas?
 - > «Primera regla de ARIA: si el HTML ya lo hace, no uses ARIA.»
-- [Ejemplo: «Arreglada» · repetir con Tab y con el lector · «Explicación»]
+- [Ejemplo: abrir «Arreglada: consultar el horario» · repetir con Tab y con el lector]

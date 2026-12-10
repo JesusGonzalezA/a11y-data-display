@@ -1,6 +1,6 @@
 # 3.2 Cards: estructura, acciones y orden de lectura
 
-> Módulo 3 · Listas, cards y orden de lectura · ejemplo: `/ejemplos/academia`
+> Módulo 3 · Listas, cards y orden de lectura · ejemplo: [academia](https://weaaare.github.io/curso-presentacion-de-datos-accesible/academia/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/academia/arreglo/))
 
 ## Objetivo
 
@@ -28,8 +28,8 @@
   1. Tab desde el principio en cuadrícula: el destacado llega al final.
   2. Enlace de la primera card con el lector: nombre con toda la card.
   3. Navegar por encabezados: no hay.
-  4. Pulsar **Arreglada**; repetir en cuadrícula y en lista.
-- Código: `examples/CourseCatalog/`.
+  4. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/academia/arreglo/); repetir en cuadrícula y en lista.
+- Código: [`src/examples/3.2-academia`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/3.2-academia).
 
 ## Conceptos clave
 
@@ -40,7 +40,7 @@
 
 ## Pruebas
 
-- Automatizadas (`CourseCatalog.test.tsx`): sin arreglo, botón dentro de enlace, sin encabezados y destacado al final; con arreglo, encabezados en orden, enlace con nombre corto, recorrido de Tab enlace → botón → siguiente card, `aria-pressed` y axe.
+- Automatizadas (`CourseCatalog.test.tsx`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, botón dentro de enlace, sin encabezados y destacado al final; con arreglo, encabezados en orden, enlace con nombre corto, recorrido de Tab enlace → botón → siguiente card, `aria-pressed` y axe.
 - Manuales pendientes: orden visual frente a foco en navegador (JSDOM no calcula CSS); lector de pantalla en ambas vistas.
 
 ## Fuentes

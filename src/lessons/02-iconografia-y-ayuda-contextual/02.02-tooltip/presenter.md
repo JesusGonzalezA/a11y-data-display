@@ -44,7 +44,7 @@
 - El foco se queda en el botón: el tooltip nunca recibe foco
 - `role="tooltip"` + `aria-labelledby` → el texto visible es el nombre: una sola fuente
 - Comprobar: el nombre «Archivar» se entiende sin ver el icono
-- [Ejemplo: «Arreglada» · Tab de nuevo]
+- [Ejemplo: abrir «Arreglada: usar la barra del correo» · Tab de nuevo]
 
 ## 7. Error · Se cierra al intentar leerlo
 
@@ -73,7 +73,7 @@
 - Texto visible junto a la barra
 - `aria-describedby` desde el botón de la papelera: nombre + descripción
 - Lector: «Mover a la papelera, botón, Los mensajes de la papelera se borran…»
-- [Ejemplo: «Explicación» · revisar los tres arreglos]
+- [Ejemplo: en la versión «Arreglada», comprobar el aviso visible y su lectura tras el nombre]
 - Cuatro preguntas en orden
 - Patrón APG Tooltip: «work in progress», sin consenso del grupo de trabajo · no hay ejemplo oficial
 - El soporte de `aria-describedby` y de `role="tooltip"` varía entre lectores: probar con NVDA, VoiceOver y en móvil

@@ -1,6 +1,6 @@
 # 5.3 Acciones dentro de las celdas y revisión del recorrido
 
-> Módulo 5 · Patrón grid · ejemplo: `/ejemplos/suscripciones`
+> Módulo 5 · Patrón grid · ejemplo: [suscripciones](https://weaaare.github.io/curso-presentacion-de-datos-accesible/suscripciones/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/suscripciones/arreglo/))
 
 ## Objetivo
 
@@ -26,9 +26,9 @@
 - Página: «Mis suscripciones» de Quiosco Papel.
 - Demo:
   1. Con barreras: flechas hasta «Acción», Enter, Tab, Enter.
-  2. Pulsar **Arreglada**: flechas hasta el botón, Enter dos veces seguidas.
+  2. [Versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/suscripciones/arreglo/): flechas hasta el botón, Enter dos veces seguidas.
   3. Con el lector, escuchar el mensaje de estado.
-- Código: `examples/Subscriptions/` y `../gridKeys.ts`.
+- Código: [`src/examples/5.3-suscripciones`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/5.3-suscripciones) y [`gridKeys.ts`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/blob/main/src/examples/gridKeys.ts).
 
 ## Conceptos clave
 
@@ -39,7 +39,7 @@
 
 ## Pruebas
 
-- Automatizadas (`Subscriptions.test.tsx`): sin arreglo, foco en la celda, Enter sin efecto, foco en `body` tras la baja y sin `status`; con arreglo, foco en el botón, Enter y Espacio, foco en la fila siguiente o anterior, mensaje, foco en el mensaje vacío y axe.
+- Automatizadas (`Subscriptions.test.tsx`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, foco en la celda, Enter sin efecto, foco en `body` tras la baja y sin `status`; con arreglo, foco en el botón, Enter y Espacio, foco en la fila siguiente o anterior, mensaje, foco en el mensaje vacío y axe.
 - Manuales pendientes: anuncio de fila y columna en modo foco y del mensaje con NVDA, JAWS y VoiceOver.
 
 ## Fuentes

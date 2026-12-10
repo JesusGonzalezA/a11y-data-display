@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import { course } from '../../../course'
 import { personaList } from '../../../personas'
+import { examplesBase } from '../../../routes'
 import { SlideTitle } from '../../../slides/parts'
 
 export const slides = [
@@ -62,17 +63,25 @@ export const slides = [
   </Fragment>,
   <Fragment key="como-usar-los-ejemplos">
     <SlideTitle kind="leccion">Cómo usar las páginas de ejemplo</SlideTitle>
-    <p>Cada error tiene una página de ejemplo con un botón flotante:</p>
+    <p>Cada lección práctica tiene una web de ejemplo con dos versiones:</p>
     <ol className="steps">
       <li>
-        <strong>«Con barreras»:</strong> la página con el error. Pruébala.
+        <strong>«Con barreras»:</strong> la web con los errores. Pruébala como
+        la persona de la lección.
       </li>
       <li>
-        <strong>«Arreglada»:</strong> la misma página, ya corregida.
+        <strong>«Arreglada»:</strong> la misma web, ya corregida, para comparar
+        el cambio.
       </li>
       <li>
-        <strong>«Explicación»:</strong> qué probar, qué falla y cómo se arregla.
+        <strong>Sin avisos del curso:</strong> el DOM, el árbol de accesibilidad
+        y el foco son solo de esa web.
       </li>
     </ol>
+    <p>
+      <a className="lesson-slide__example-link" href={examplesBase}>
+        Ver todas las webs de ejemplo
+      </a>
+    </p>
   </Fragment>,
 ]

@@ -1,11 +1,11 @@
 import { BrandMark } from '../brand/BrandMark'
 import { course } from '../course'
-import { exampleRegistry } from '../examples/exampleRegistry'
-import { exampleUrl } from '../examples/exampleUrl'
 import { courseModules } from '../lessons/lessonRegistry'
 import {
   contentUrl,
   examplesBase,
+  examplesModuleUrl,
+  exampleUrl,
   lessonAnchor,
   moduleAnchor,
   moduleContentPath,
@@ -53,8 +53,8 @@ export function PortalApp() {
         <h2 className="portal__section-title">Módulos</h2>
         <ol className="portal__modules">
           {courseModules.map((module) => {
-            const moduleExamples = exampleRegistry.filter((example) =>
-              module.lessons.some((lesson) => lesson.number === example.lesson),
+            const moduleExamples = module.lessons.flatMap((lesson) =>
+              lesson.example ? [lesson.example] : [],
             )
             return (
               <li key={module.number} className="portal__module">
@@ -72,7 +72,7 @@ export function PortalApp() {
                   </li>
                   <li>
                     {moduleExamples.length > 0 ? (
-                      <a href={`${examplesBase}#modulo-${module.number}`}>
+                      <a href={examplesModuleUrl(module.number)}>
                         Ejemplos ({moduleExamples.length})
                       </a>
                     ) : (
@@ -86,61 +86,56 @@ export function PortalApp() {
                   </li>
                 </ul>
                 <ol className="portal__lessons">
-                  {module.lessons.map((lesson) => {
-                    const examples = exampleRegistry.filter(
-                      (example) => example.lesson === lesson.number,
-                    )
-                    return (
-                      <li key={lesson.number} className="portal__lesson">
-                        <p className="portal__lesson-title">
-                          <span className="portal__lesson-number">
-                            {lesson.number}
-                          </span>{' '}
-                          {lesson.title}
-                        </p>
-                        <ul className="portal__lesson-links">
+                  {module.lessons.map((lesson) => (
+                    <li key={lesson.number} className="portal__lesson">
+                      <p className="portal__lesson-title">
+                        <span className="portal__lesson-number">
+                          {lesson.number}
+                        </span>{' '}
+                        {lesson.title}
+                      </p>
+                      <ul className="portal__lesson-links">
+                        <li>
+                          <a href={slidesUrl(lessonAnchor(lesson.number))}>
+                            Diapositivas
+                            <span className="visually-hidden">
+                              {' '}
+                              de la lección {lesson.number}
+                            </span>
+                          </a>
+                        </li>
+                        {lesson.example && (
                           <li>
-                            <a href={slidesUrl(lessonAnchor(lesson.number))}>
-                              Diapositivas
-                              <span className="visually-hidden">
-                                {' '}
-                                de la lección {lesson.number}
-                              </span>
+                            <a href={exampleUrl(lesson.example.slug)}>
+                              Ejemplo: {lesson.example.name}
                             </a>
                           </li>
-                          {examples.map((example) => (
-                            <li key={example.slug}>
-                              <a href={exampleUrl(example.slug)}>
-                                Ejemplo: {example.name}
-                              </a>
-                            </li>
-                          ))}
-                          <li>
-                            <a href={contentUrl(lesson.number)}>
-                              Contenido
-                              <span className="visually-hidden">
-                                {' '}
-                                de la lección {lesson.number}
-                              </span>
-                            </a>
-                          </li>
-                          <li>
-                            <a
-                              href={contentUrl(
-                                presenterContentPath(lesson.number),
-                              )}
-                            >
-                              Notas del presentador
-                              <span className="visually-hidden">
-                                {' '}
-                                de la lección {lesson.number}
-                              </span>
-                            </a>
-                          </li>
-                        </ul>
-                      </li>
-                    )
-                  })}
+                        )}
+                        <li>
+                          <a href={contentUrl(lesson.number)}>
+                            Contenido
+                            <span className="visually-hidden">
+                              {' '}
+                              de la lección {lesson.number}
+                            </span>
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            href={contentUrl(
+                              presenterContentPath(lesson.number),
+                            )}
+                          >
+                            Notas del presentador
+                            <span className="visually-hidden">
+                              {' '}
+                              de la lección {lesson.number}
+                            </span>
+                          </a>
+                        </li>
+                      </ul>
+                    </li>
+                  ))}
                 </ol>
               </li>
             )

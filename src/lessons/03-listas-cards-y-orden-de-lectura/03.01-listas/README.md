@@ -1,6 +1,6 @@
 # 3.1 Listas: expresar relaciones entre elementos
 
-> Módulo 3 · Listas, cards y orden de lectura · ejemplo: `/ejemplos/casa-rural`
+> Módulo 3 · Listas, cards y orden de lectura · ejemplo: [casa-rural](https://weaaare.github.io/curso-presentacion-de-datos-accesible/casa-rural/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/casa-rural/arreglo/))
 
 ## Objetivo
 
@@ -27,8 +27,8 @@
 - Demo:
   1. Lista de listas del lector (NVDA: L; VoiceOver: rotor): no hay ninguna.
   2. Leer «Cómo llegar» y «Datos del alojamiento» con flecha abajo.
-  3. Pulsar **Arreglada** y repetir.
-- Código: `examples/RuralHouse/`.
+  3. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/casa-rural/arreglo/) y repetir.
+- Código: [`src/examples/3.1-casa-rural`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/3.1-casa-rural).
 
 ## Conceptos clave
 
@@ -39,7 +39,7 @@
 
 ## Pruebas
 
-- Automatizadas (`RuralHouse.test.tsx`): sin arreglo, ninguna lista y etiquetas separadas de valores; con arreglo, `ul` de 5, `ol` de 4, pares `dt`/`dd` en orden y axe.
+- Automatizadas (`RuralHouse.test.tsx`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, ninguna lista y etiquetas separadas de valores; con arreglo, `ul` de 5, `ol` de 4, pares `dt`/`dd` en orden y axe.
 - Manuales pendientes: anuncio de listas con NVDA y VoiceOver (incluido Safari con `list-style: none`).
 
 ## Fuentes

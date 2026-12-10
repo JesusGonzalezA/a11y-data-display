@@ -1,6 +1,6 @@
 # 4.1 Tabla simple: título, encabezados y celdas
 
-> Módulo 4 · Tablas accesibles · ejemplo: `/ejemplos/pedidos`
+> Módulo 4 · Tablas accesibles · ejemplo: [pedidos](https://weaaare.github.io/curso-presentacion-de-datos-accesible/pedidos/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/pedidos/arreglo/))
 
 ## Objetivo
 
@@ -27,8 +27,8 @@
 - Demo:
   1. Entrar en la tabla con el lector y recorrer la fila T-1029.
   2. Ventana de 320 px o zoom al 400 %.
-  3. Pulsar **Arreglada** y repetir; Tab hasta la tabla y flechas.
-- Código: `examples/OrderHistory/`.
+  3. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/pedidos/arreglo/) y repetir; Tab hasta la tabla y flechas.
+- Código: [`src/examples/4.1-pedidos`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/4.1-pedidos).
 
 ## Conceptos clave
 
@@ -38,7 +38,7 @@
 
 ## Pruebas
 
-- Automatizadas (`OrderHistory.test.tsx`): sin arreglo, tabla sin nombre ni encabezados; con arreglo, nombre desde `caption`, cinco `columnheader`, región con nombre que recibe el foco y axe.
+- Automatizadas (`OrderHistory.test.tsx`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, tabla sin nombre ni encabezados; con arreglo, nombre desde `caption`, cinco `columnheader`, región con nombre que recibe el foco y axe.
 - Manuales pendientes: anuncio de encabezados con NVDA, JAWS y VoiceOver; 320 px y zoom 400 %; desplazamiento con flechas.
 
 ## Fuentes

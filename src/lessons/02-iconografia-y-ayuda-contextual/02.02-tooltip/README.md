@@ -1,6 +1,6 @@
 # 2.2 Tooltip: ayuda contextual y límites
 
-> Módulo 2 · Iconografía y ayuda contextual · ejemplo: `/ejemplos/correo`
+> Módulo 2 · Iconografía y ayuda contextual · ejemplo: [correo](https://weaaare.github.io/curso-presentacion-de-datos-accesible/correo/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/correo/arreglo/))
 
 ## Objetivo
 
@@ -28,8 +28,8 @@
   1. Tab por los botones: sin ayuda.
   2. Ratón hacia el tooltip: se cierra. Escape: nada.
   3. Buscar el plazo de la papelera con teclado.
-  4. Pulsar **Arreglada** y repetir; revisar con lector de pantalla.
-- Código: `examples/MailToolbar/`.
+  4. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/correo/arreglo/) y repetir; revisar con lector de pantalla.
+- Código: [`src/examples/2.2-correo`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/2.2-correo).
 
 ## Conceptos clave
 
@@ -41,7 +41,7 @@
 
 ## Pruebas
 
-- Automatizadas (`MailToolbar.test.tsx`): sin arreglo, el foco no muestra ayuda, Escape no cierra y el plazo no existe; con arreglo, tooltip al enfocar, Escape cierra sin mover el foco, sigue abierto al pasar el puntero, descripción accesible y axe.
+- Automatizadas (`MailToolbar.test.tsx`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, el foco no muestra ayuda, Escape no cierra y el plazo no existe; con arreglo, tooltip al enfocar, Escape cierra sin mover el foco, sigue abierto al pasar el puntero, descripción accesible y axe.
 - Manuales pendientes: anuncio de nombre y descripción con NVDA y VoiceOver; recorrer el tooltip con el ratón; móvil con pantalla táctil.
 
 ## Fuentes

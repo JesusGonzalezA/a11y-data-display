@@ -23,8 +23,8 @@
 
 ## 4. Cómo usar las páginas de ejemplo
 
-- Cada error está en una página real, con un botón flotante abajo a la derecha
+- Cada lección práctica tiene una web real en dos versiones independientes
 - «Con barreras»: así se abre · probarla como la persona de la lección
-- «Arreglada»: la misma página sin barreras · ir y volver para comparar
-- «Explicación»: qué probar · lista de barreras · al abrir una se marca en la página con su número · código antes y después
+- «Arreglada»: la misma web sin barreras · comparar las dos
+- Sin barras ni avisos del curso: el DOM, el árbol de accesibilidad y el foco son solo suyos
 - > «Primero nota la barrera; después mira el arreglo.»

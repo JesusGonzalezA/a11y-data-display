@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+import type { ExampleSlug } from '../routes'
 import { slides as welcomeSlides } from './01-intro/01.01-bienvenida-y-presentacion/slides'
 import { slides as objectivesSlides } from './01-intro/01.02-objetivos-y-contenidos/slides'
 import { slides as iconSlides } from './02-iconografia-y-ayuda-contextual/02.01-iconografia-y-nombre-accesible/slides'
@@ -14,6 +15,11 @@ import { slides as gridNavigationSlides } from './05-patron-grid/05.02-navegacio
 import { slides as gridActionsSlides } from './05-patron-grid/05.03-acciones-y-revision-del-recorrido/slides'
 import { slides as closingSlides } from './05-patron-grid/05.04-como-continuar-aprendiendo/slides'
 
+export interface LessonExample {
+  slug: ExampleSlug
+  name: string
+}
+
 export interface CourseLesson {
   /** Número humano: `2.1`. */
   number: string
@@ -21,6 +27,7 @@ export interface CourseLesson {
   /** Carpeta dentro de `src/lessons/<módulo>/`. */
   folder: string
   slides: ReactElement[]
+  example?: LessonExample
 }
 
 export interface CourseModule {
@@ -62,12 +69,20 @@ export const courseModules: CourseModule[] = [
         title: 'Iconografía: significado y nombre accesible',
         folder: '02.01-iconografia-y-nombre-accesible',
         slides: iconSlides,
+        example: {
+          slug: 'envios',
+          name: 'Seguimiento de envíos de una mensajería',
+        },
       },
       {
         number: '2.2',
         title: 'Tooltip: ayuda contextual y límites',
         folder: '02.02-tooltip',
         slides: tooltipSlides,
+        example: {
+          slug: 'correo',
+          name: 'Barra de acciones de un correo web',
+        },
       },
     ],
   },
@@ -81,12 +96,20 @@ export const courseModules: CourseModule[] = [
         title: 'Listas: expresar relaciones entre elementos',
         folder: '03.01-listas',
         slides: listSlides,
+        example: {
+          slug: 'casa-rural',
+          name: 'Ficha de una casa rural',
+        },
       },
       {
         number: '3.2',
         title: 'Cards: estructura, acciones y orden de lectura',
         folder: '03.02-cards-y-orden-de-lectura',
         slides: cardSlides,
+        example: {
+          slug: 'academia',
+          name: 'Catálogo de cursos en cards',
+        },
       },
     ],
   },
@@ -100,24 +123,40 @@ export const courseModules: CourseModule[] = [
         title: 'Tabla simple: título, encabezados y celdas',
         folder: '04.01-tabla-simple',
         slides: simpleTableSlides,
+        example: {
+          slug: 'pedidos',
+          name: 'Historial de pedidos de una papelería',
+        },
       },
       {
         number: '4.2',
         title: 'Tabla con doble eje: encabezados de fila y columna',
         folder: '04.02-tabla-con-doble-eje',
         slides: twoAxisSlides,
+        example: {
+          slug: 'tarifas',
+          name: 'Comparativa de tarifas de fibra y móvil',
+        },
       },
       {
         number: '4.3',
         title: 'Tabla ordenable: controles y dirección de ordenación',
         folder: '04.03-tabla-ordenable',
         slides: sortableSlides,
+        example: {
+          slug: 'carrera',
+          name: 'Clasificación ordenable de una carrera popular',
+        },
       },
       {
         number: '4.4',
         title: 'Tabla con filtros: resultados y continuidad de la tarea',
         folder: '04.04-tabla-con-filtros',
         slides: filterSlides,
+        example: {
+          slug: 'empleo',
+          name: 'Ofertas de empleo con filtros',
+        },
       },
     ],
   },
@@ -131,18 +170,30 @@ export const courseModules: CourseModule[] = [
         title: 'Cuándo elegir una tabla y cuándo un grid',
         folder: '05.01-elegir-tabla-o-grid',
         slides: tableOrGridSlides,
+        example: {
+          slug: 'horario',
+          name: 'Horario de clases de un polideportivo',
+        },
       },
       {
         number: '5.2',
         title: 'Navegación por celdas y gestión del foco',
         folder: '05.02-navegacion-y-gestion-del-foco',
         slides: gridNavigationSlides,
+        example: {
+          slug: 'pistas',
+          name: 'Reserva de pistas de pádel',
+        },
       },
       {
         number: '5.3',
         title: 'Acciones dentro de las celdas y revisión del recorrido',
         folder: '05.03-acciones-y-revision-del-recorrido',
         slides: gridActionsSlides,
+        example: {
+          slug: 'suscripciones',
+          name: 'Suscripciones de un quiosco digital',
+        },
       },
       {
         number: '5.4',

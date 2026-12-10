@@ -1,6 +1,6 @@
 # 4.2 Tabla con doble eje: encabezados de fila y columna
 
-> Módulo 4 · Tablas accesibles · ejemplo: `/ejemplos/tarifas`
+> Módulo 4 · Tablas accesibles · ejemplo: [tarifas](https://weaaare.github.io/curso-presentacion-de-datos-accesible/tarifas/) ([arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/tarifas/arreglo/))
 
 ## Objetivo
 
@@ -26,8 +26,8 @@
 - Demo:
   1. Columna Plus con Ctrl+Alt+flecha abajo: valores sin fila.
   2. Fila Televisión: celdas vacías.
-  3. Pulsar **Arreglada** y repetir.
-- Código: `examples/PlanComparison/`.
+  3. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/tarifas/arreglo/) y repetir.
+- Código: [`src/examples/4.2-tarifas`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/4.2-tarifas).
 
 ## Conceptos clave
 
@@ -37,7 +37,7 @@
 
 ## Pruebas
 
-- Automatizadas (`PlanComparison.test.tsx`): sin arreglo, sin `rowheader` y celdas vacías; con arreglo, siete encabezados de fila, textos «Incluida»/«No incluida» y axe.
+- Automatizadas (`PlanComparison.test.tsx`, en el [repositorio de ejemplos](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)): sin arreglo, sin `rowheader` y celdas vacías; con arreglo, siete encabezados de fila, textos «Incluida»/«No incluida» y axe.
 - Manuales pendientes: anuncio de fila y columna con NVDA, JAWS y VoiceOver.
 
 ## Fuentes
