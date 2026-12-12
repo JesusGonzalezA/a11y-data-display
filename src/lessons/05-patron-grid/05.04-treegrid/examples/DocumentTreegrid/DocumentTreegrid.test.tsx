@@ -4,8 +4,8 @@ import { axe } from 'jest-axe'
 import { describe, expect, it } from 'vitest'
 import { DocumentTreegrid } from './DocumentTreegrid'
 
-describe('DocumentTreegrid', () => {
-  describe('sin arreglo', () => {
+describe('Carpetas: treegrid con filas jerárquicas desplegables', () => {
+  describe('con la barrera', () => {
     it('expone una tabla plana sin rol treegrid, ni niveles, ni estado desplegable', () => {
       const { container } = render(<DocumentTreegrid fixed={false} />)
 
@@ -21,7 +21,7 @@ describe('DocumentTreegrid', () => {
       expect(container.querySelectorAll('[tabindex="0"]')).toHaveLength(0)
     })
 
-    it('abre una carpeta solo con clic de ratón', async () => {
+    it('abre una carpeta y su subcarpeta solo con clic de ratón', async () => {
       const user = userEvent.setup()
       render(<DocumentTreegrid fixed={false} />)
 
@@ -34,10 +34,12 @@ describe('DocumentTreegrid', () => {
       await user.click(caret)
 
       expect(screen.getByText('Bocetos de portada.fig')).toBeInTheDocument()
+      const componentsRow = screen.getByRole('row', { name: /Componentes/ })
+      expect(componentsRow).toHaveClass('treegrid-site__row--level-2')
     })
   })
 
-  describe('con arreglo', () => {
+  describe('con el arreglo', () => {
     it('expone el rol treegrid, su nombre, descripción y una única parada de Tab', () => {
       render(<DocumentTreegrid fixed />)
 
@@ -51,7 +53,7 @@ describe('DocumentTreegrid', () => {
       expect(tabStops).toHaveLength(1)
     })
 
-    it('expone niveles, posiciones y aria-expanded solo en filas con hijos', () => {
+    it('expone niveles, clases jerárquicas, posiciones y aria-expanded solo en filas con hijos', () => {
       render(<DocumentTreegrid fixed />)
 
       const invRow = screen.getByRole('row', { name: /Investigación/ })
@@ -59,6 +61,7 @@ describe('DocumentTreegrid', () => {
       expect(invRow).toHaveAttribute('aria-posinset', '1')
       expect(invRow).toHaveAttribute('aria-setsize', '3')
       expect(invRow).toHaveAttribute('aria-expanded', 'true')
+      expect(invRow).toHaveClass('treegrid-site__row--level-1')
 
       const leafRow = screen.getByRole('row', {
         name: /Entrevistas a vecinos\.pdf/,
@@ -67,6 +70,7 @@ describe('DocumentTreegrid', () => {
       expect(leafRow).toHaveAttribute('aria-posinset', '1')
       expect(leafRow).toHaveAttribute('aria-setsize', '2')
       expect(leafRow).not.toHaveAttribute('aria-expanded')
+      expect(leafRow).toHaveClass('treegrid-site__row--level-2')
 
       const designRow = screen.getByRole('row', { name: /Diseño/ })
       expect(designRow).toHaveAttribute('aria-expanded', 'false')
@@ -80,10 +84,9 @@ describe('DocumentTreegrid', () => {
       const designRow = screen.getByRole('row', { name: /Diseño/ })
       const status = screen.getByRole('status')
 
-      // Salta los 3 enlaces de la cabecera hasta la única parada de Tab del treegrid.
-      await user.tab()
-      await user.tab()
-      await user.tab()
+      within(screen.getByRole('navigation', { name: 'Principal' }))
+        .getByRole('link', { name: 'Equipo' })
+        .focus()
       await user.tab()
       expect(invRow).toHaveFocus()
 
@@ -121,6 +124,7 @@ describe('DocumentTreegrid', () => {
       expect(designRow).toHaveAttribute('aria-expanded', 'true')
 
       const componentsRow = screen.getByRole('row', { name: /Componentes/ })
+      expect(componentsRow).toHaveClass('treegrid-site__row--level-2')
       await user.keyboard('{ArrowDown}{ArrowDown}')
       expect(componentsRow).toHaveFocus()
 
@@ -130,6 +134,7 @@ describe('DocumentTreegrid', () => {
         name: /Botones y foco\.fig/,
       })
       expect(buttonsRow).toHaveAttribute('aria-level', '3')
+      expect(buttonsRow).toHaveClass('treegrid-site__row--level-3')
 
       await user.keyboard('{ArrowDown}')
       expect(buttonsRow).toHaveFocus()
@@ -172,9 +177,9 @@ describe('DocumentTreegrid', () => {
 
       expect(await axe(container)).toHaveNoViolations()
 
-      await user.tab()
-      await user.tab()
-      await user.tab()
+      within(screen.getByRole('navigation', { name: 'Principal' }))
+        .getByRole('link', { name: 'Equipo' })
+        .focus()
       await user.tab()
       await user.keyboard(
         '{ArrowDown}{ArrowDown}{ArrowDown}{ArrowRight}{ArrowDown}{ArrowDown}{ArrowRight}',

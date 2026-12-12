@@ -1,11 +1,11 @@
+import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
 import {
-  type CSSProperties,
-  type KeyboardEvent,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react'
+  BrumaExtras,
+  BrumaFooter,
+  BrumaLogo,
+  BrumaSummary,
+  BrumaUser,
+} from './BrumaSite'
 import './document-treegrid.css'
 import {
   nextTreegridAction,
@@ -38,21 +38,21 @@ const projectTree: TreeNode[] = [
     id: 'investigacion',
     name: 'Investigación',
     kind: 'Carpeta',
-    owner: 'Elena M.',
+    owner: 'Elena Morales',
     updated: 'Hoy, 09:30',
     children: [
       {
         id: 'entrevistas',
         name: 'Entrevistas a vecinos.pdf',
         kind: 'PDF',
-        owner: 'Elena M.',
+        owner: 'Elena Morales',
         updated: 'Ayer',
       },
       {
         id: 'hallazgos',
         name: 'Resumen de hallazgos.md',
         kind: 'Documento',
-        owner: 'Andrés R.',
+        owner: 'Andrés Ruiz',
         updated: '10 dic',
       },
     ],
@@ -61,35 +61,35 @@ const projectTree: TreeNode[] = [
     id: 'diseno',
     name: 'Diseño',
     kind: 'Carpeta',
-    owner: 'Lucía G.',
+    owner: 'Lucía Gómez',
     updated: 'Hoy, 10:15',
     children: [
       {
         id: 'bocetos',
         name: 'Bocetos de portada.fig',
         kind: 'Diseño',
-        owner: 'Lucía G.',
+        owner: 'Lucía Gómez',
         updated: '9 dic',
       },
       {
         id: 'componentes',
         name: 'Componentes',
-        kind: 'Carpeta',
-        owner: 'Lucía G.',
+        kind: 'Subcarpeta',
+        owner: 'Lucía Gómez',
         updated: '8 dic',
         children: [
           {
             id: 'botones-foco',
             name: 'Botones y foco.fig',
             kind: 'Diseño',
-            owner: 'Lucía G.',
+            owner: 'Lucía Gómez',
             updated: '8 dic',
           },
           {
             id: 'tablas-filtros',
             name: 'Tablas y filtros.fig',
             kind: 'Diseño',
-            owner: 'Andrés R.',
+            owner: 'Andrés Ruiz',
             updated: '7 dic',
           },
         ],
@@ -100,14 +100,14 @@ const projectTree: TreeNode[] = [
     id: 'entrega',
     name: 'Entrega',
     kind: 'Carpeta',
-    owner: 'Andrés R.',
+    owner: 'Andrés Ruiz',
     updated: '6 dic',
     children: [
       {
         id: 'verificacion',
         name: 'Lista de verificación.md',
         kind: 'Documento',
-        owner: 'Andrés R.',
+        owner: 'Andrés Ruiz',
         updated: '6 dic',
       },
     ],
@@ -115,6 +115,15 @@ const projectTree: TreeNode[] = [
 ]
 
 const columnCount = 4
+
+function countAllNodes(nodes: TreeNode[]): number {
+  return nodes.reduce(
+    (sum, node) => sum + 1 + (node.children ? countAllNodes(node.children) : 0),
+    0,
+  )
+}
+
+const totalNodeCount = countAllNodes(projectTree)
 
 function flattenVisibleRows(
   nodes: TreeNode[],
@@ -155,6 +164,38 @@ function flattenVisibleRows(
   return result
 }
 
+function NodeGlyph({
+  hasChildren,
+  level,
+}: {
+  hasChildren: boolean
+  level: number
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 20 20"
+      className={`treegrid-site__glyph${
+        hasChildren
+          ? level > 1
+            ? ' treegrid-site__glyph--subfolder'
+            : ' treegrid-site__glyph--folder'
+          : ' treegrid-site__glyph--file'
+      }`}
+    >
+      {hasChildren ? (
+        <path d="M2.5 5.5A1.5 1.5 0 0 1 4 4h3.6l1.7 2H16a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5Z" />
+      ) : (
+        <>
+          <path d="M5 2.5h6.5L15 6v11.5H5Z" />
+          <path d="M11.5 2.5V6H15M7.5 10h5M7.5 13h4" />
+        </>
+      )}
+    </svg>
+  )
+}
+
 /**
  * Documentos del proyecto: árbol en cuadrícula (treegrid) con filas
  * jerárquicas plegables, navegación con teclado y región viva de estado.
@@ -162,6 +203,7 @@ function flattenVisibleRows(
 export function DocumentTreegrid({ fixed }: { fixed: boolean }) {
   const id = useId()
   const helpId = `${id}-help`
+  const mainHref = `#${id}-main`
   const tableRef = useRef<HTMLTableElement>(null)
   const [expandedIds, setExpandedIds] = useState<Set<string>>(
     () => new Set(['investigacion']),
@@ -265,31 +307,55 @@ export function DocumentTreegrid({ fixed }: { fixed: boolean }) {
   return (
     <div className={`treegrid-site${fixed ? '' : ' treegrid-site--barrier'}`}>
       <header className="treegrid-site__header">
-        <p className="treegrid-site__brand">Estudio Bruma</p>
-        <nav aria-label="Principal" className="treegrid-site__nav">
-          <a href={`#${id}-main`}>Proyectos</a>
-          <a href={`#${id}-main`}>Documentos</a>
-          <a href={`#${id}-main`}>Equipo</a>
-        </nav>
+        <div className="treegrid-site__topbar">
+          <p className="treegrid-site__client">
+            Ayuntamiento de Ribera · Contrato 2026-WEB
+          </p>
+          <p className="treegrid-site__client-tag">Espacio cliente</p>
+        </div>
+        <div className="treegrid-site__header-row">
+          <p className="treegrid-site__brand">
+            <BrumaLogo />
+            Estudio Bruma
+          </p>
+          <nav aria-label="Principal" className="treegrid-site__nav">
+            <a href={mainHref}>Proyectos</a>
+            <a href={mainHref} aria-current="page">
+              Documentos
+            </a>
+            <a href={mainHref}>Equipo</a>
+          </nav>
+          <BrumaUser />
+        </div>
       </header>
       <main id={`${id}-main`} className="treegrid-site__main">
+        <p className="treegrid-site__crumbs">
+          Proyectos › Ayuntamiento de Ribera › Web municipal
+        </p>
         <h1>Proyecto «Web municipal»</h1>
-        <p id={helpId} className="treegrid-site__intro">
+        <p id={helpId} className="treegrid-site__intro" data-fix="keyboard">
           {fixed
             ? 'Usa las flechas arriba y abajo para cambiar de fila, derecha para desplegar o entrar en las celdas, e izquierda para plegar o subir de nivel.'
-            : 'Carpeta compartida con la documentación de esta entrega.'}
+            : 'Repositorio compartido con las carpetas y archivos de cada fase del proyecto.'}
         </p>
-        {fixed && (
-          <p className="treegrid-site__status" data-fix="status" role="status">
-            {statusMessage}
-          </p>
-        )}
+        <BrumaSummary
+          totalCount={totalNodeCount}
+          visibleCount={visibleRows.length}
+        />
+        <p
+          className="treegrid-site__status"
+          data-fix="status"
+          role={fixed ? 'status' : undefined}
+        >
+          {fixed ? statusMessage : ''}
+        </p>
         <div className="treegrid-site__frame">
           <table
             ref={tableRef}
             className="treegrid-site__table"
             role={fixed ? 'treegrid' : undefined}
             aria-describedby={fixed ? helpId : undefined}
+            data-fix="hierarchy"
             onKeyDown={onKeyDown}
           >
             <caption>Documentos del proyecto</caption>
@@ -301,18 +367,22 @@ export function DocumentTreegrid({ fixed }: { fixed: boolean }) {
                 <th scope="col">Actualizado</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody data-fix="expanded">
               {visibleRows.map((row) => {
                 const isRowActive =
                   active.rowId === row.id && active.column === null
-                const rowStyle = {
-                  '--tree-level': row.level,
-                } as CSSProperties
+                const rowClasses = [
+                  'treegrid-site__row',
+                  `treegrid-site__row--level-${row.level}`,
+                  row.hasChildren
+                    ? 'treegrid-site__row--folder'
+                    : 'treegrid-site__row--file',
+                ].join(' ')
 
                 return (
                   <tr
                     key={row.id}
-                    style={rowStyle}
+                    className={rowClasses}
                     aria-level={fixed ? row.level : undefined}
                     aria-posinset={fixed ? row.posinset : undefined}
                     aria-setsize={fixed ? row.setsize : undefined}
@@ -363,16 +433,29 @@ export function DocumentTreegrid({ fixed }: { fixed: boolean }) {
                               {row.expanded ? '▾' : '▸'}
                             </span>
                           )
-                        ) : (
-                          <span
-                            className="treegrid-site__spacer"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span>{row.name}</span>
+                        ) : null}
+                        <NodeGlyph
+                          hasChildren={row.hasChildren}
+                          level={row.level}
+                        />
+                        <span className="treegrid-site__node-name">
+                          {row.name}
+                        </span>
                       </span>
                     </th>
-                    <td {...cellProps(row.id, 1)}>{row.kind}</td>
+                    <td {...cellProps(row.id, 1)}>
+                      <span
+                        className={`treegrid-site__kind${
+                          row.hasChildren
+                            ? row.level > 1
+                              ? ' treegrid-site__kind--subfolder'
+                              : ' treegrid-site__kind--folder'
+                            : ''
+                        }`}
+                      >
+                        {row.kind}
+                      </span>
+                    </td>
                     <td {...cellProps(row.id, 2)}>{row.owner}</td>
                     <td {...cellProps(row.id, 3)}>{row.updated}</td>
                   </tr>
@@ -381,13 +464,12 @@ export function DocumentTreegrid({ fixed }: { fixed: boolean }) {
             </tbody>
           </table>
         </div>
-        <p>
-          <a href={`#${id}-main`}>Ver historial completo</a>
+        <p className="treegrid-site__more-link">
+          <a href={mainHref}>Ver historial completo de versiones</a>
         </p>
+        <BrumaExtras main={mainHref} />
       </main>
-      <footer className="treegrid-site__footer">
-        <p>Estudio Bruma · Información de demostración</p>
-      </footer>
+      <BrumaFooter main={mainHref} />
     </div>
   )
 }
