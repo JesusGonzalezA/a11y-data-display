@@ -5,7 +5,7 @@
 | Lección | Persona y tarea | Errores → solución | Ejemplo |
 | --- | --- | --- | --- |
 | [3.1 Listas: expresar relaciones entre elementos](./03.01-listas/README.md) | Elena (lector) prepara una escapada | Párrafos, pasos en `div`, columnas separadas → `ul`, `ol`, `dl` | [`casa-rural`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/casa-rural/) |
-| [3.2 Cards: estructura, acciones y orden de lectura](./03.02-cards-y-orden-de-lectura/README.md) | Andrés (teclado) elige un curso | Sin encabezado, controles anidados, `order` → `h2`, enlace extendido, orden del DOM | [`academia`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/academia/) |
+| [3.2 Cards: estructura, acciones y orden de lectura](./03.02-cards-y-orden-de-lectura/README.md) | Elena (lector) y Andrés (teclado) recorren un catálogo | Sin encabezado, controles anidados, `order` → `h2`, enlace y botón separados, orden del DOM | [`academia`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/academia/) |
 
 ## Materiales
 

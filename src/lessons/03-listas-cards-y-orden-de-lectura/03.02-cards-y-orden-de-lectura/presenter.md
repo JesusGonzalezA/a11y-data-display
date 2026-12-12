@@ -15,18 +15,16 @@
 - Acciones secundarias: guardar, comparar, añadir → botones separados
 - > «Una card no es un control: es un contenedor con controles dentro.»
 
-## 3. Situación · Andrés elige un curso
+## 3. Situación · Elena recorre el catálogo
 
-- Teclado: cada Tab es un esfuerzo, el orden importa
-- Tarea: recorrer, guardar dos, abrir el destacado
-- También pensamos en Elena: encabezados y nombres
+- Lector de pantalla: necesita estructura para saltar de curso en curso y nombres claros en enlaces y botones
+- Tarea: recorrer los cursos, distinguir cada título y guardar dos para después
 - [Ejemplo: abrir «Con barreras: recorrer el catálogo»]
 
 ## 4. Error · El título solo lo parece
 
 - `span` grande ≠ encabezado
-- Elena: navega por encabezados (H) para saltar de card en card · aquí no puede
-- Andrés no lo nota, pero es la misma página para todas las personas
+- Elena: navega por encabezados (H) para saltar de card en card · aquí no puede y tiene que oír cada card entera
 
 ## 5. Solución · Cada card empieza con un encabezado
 
@@ -37,25 +35,30 @@
 ## 6. Error · Un botón dentro de un enlace
 
 - Contenido interactivo anidado: no válido en HTML
-- El foco: enlace → botón dentro del enlace · comportamiento distinto entre navegadores
-- Nombre del enlace = todo el texto de la card · «Guardar» × 4 sin contexto
+- Para Elena: el nombre del enlace es todo el texto de la card (botón incluido) y oye «Guardar» × 4 sin saber de qué curso es cada uno
+- Además, al pulsar «Guardar» se puede disparar el enlace padre y salir de la página (comportamiento distinto según navegador y lector)
 - [Ejemplo: Tab por la primera card · escuchar el nombre del enlace con el lector]
 
-## 7. Solución · Enlace en el título, botón al lado
+## 7. Solución · Enlace en el título y botón separado
 
-- Patrón del «enlace extendido»: `::after` con `position: absolute; inset: 0`
-- El botón con `position: relative; z-index: 1` queda por encima y sigue siendo clicable
-- Nombre del botón: «Guardar Excel desde cero» con texto oculto visualmente (el visible «Guardar» sigue al principio del nombre: control por voz)
-- Estado con `aria-pressed`: Guardar / Guardado
-- Límite: no se puede seleccionar el texto de la card arrastrando · aceptable para cards cortas
+- Dos controles hermanos en el HTML: enlace corto en el título y botón «Guardar» fuera del enlace
+- Nombre del botón: «Guardar Excel desde cero» con texto oculto visualmente (el visible «Guardar» sigue al principio del nombre: control por voz) y estado `aria-pressed`
+- Opción más segura: dejar el enlace solo en el título para que nadie dispare el enlace por error y se pueda seleccionar el texto
+- Compromiso del ejemplo `academia`: usa `::after` con `position: absolute; inset: 0` para hacer toda la card clicable (`z-index: 1` en el botón). Límite real: si alguien con temblor como Andrés falla el botón por unos píxeles y pulsa al lado, navega al curso sin querer; además impide arrastrar texto. Solo usarlo si es requisito de diseño y separando bien las áreas clicables
 
-## 8. Error · Se ve primero, pero se alcanza el último
+## 8. Situación · Andrés busca el curso destacado
+
+- Teclado: cada Tab es un esfuerzo, el orden visual y el de foco deben coincidir
+- Tarea: abrir el curso destacado que ve primero en la cuadrícula usando el teclado
+- [Ejemplo: abrir «Con barreras: recorrer el catálogo»]
+
+## 9. Error · Se ve primero, pero se alcanza el último
 
 - `order: -1` sube el destacado solo visualmente
 - WCAG 2.4.3 Orden del foco y 1.3.2 Secuencia significativa
 - [Ejemplo: Tab desde el principio en la vista de cuadrícula · luego cambiar a «Lista»]
 
-## 9. Solución · El código manda el orden
+## 10. Solución · El código manda el orden
 
 - Orden del DOM = orden de lectura = orden del foco
 - `order`, `row-reverse`, `grid-area`, `grid-auto-flow: dense`: cambian solo lo visual

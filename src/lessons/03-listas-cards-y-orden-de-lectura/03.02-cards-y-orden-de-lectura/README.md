@@ -10,16 +10,16 @@
 
 ## Situación
 
-- **Persona:** Andrés — temblor en las manos, usa teclado.
+- **Personas:** Elena — ciega, usa lector de pantalla — en la estructura y los nombres; Andrés — temblor en las manos, usa teclado — en el orden del foco y el área clicable.
 - **Tarea:** recorrer el catálogo, guardar dos cursos y abrir el destacado.
 
 ## Errores comunes → solución
 
-| Error | Qué le pasa a Andrés (y a Elena) | Solución |
+| Error | Qué les pasa | Solución |
 | --- | --- | --- |
 | Título en un `span` | Elena no puede saltar de card en card | `<h2>` con el enlace dentro |
-| Toda la card es un enlace con un botón dentro | Controles anidados; nombre larguísimo; «Guardar» sin contexto | Enlace en el título + `::after`; botón hermano con nombre completo |
-| Destacado al final del HTML, subido con `order` | El foco empieza por la segunda card y salta atrás | Orden del DOM = orden visual |
+| Toda la card es un enlace con un botón dentro | Controles anidados; Elena oye toda la card como un enlace y cuatro «Guardar» iguales | Enlace solo en el título y botón hermano con nombre completo (`::after` solo si diseño exige toda la card clicable, sabiendo que puede provocar clics accidentales junto al botón) |
+| Destacado al final del HTML, subido con `order` | Andrés ve el destacado primero, pero con Tab llega al final | Orden del DOM = orden visual |
 
 ## Ejemplo
 
@@ -34,7 +34,8 @@
 ## Conceptos clave
 
 - Colección de cards = lista; cada card = encabezado + información + acciones.
-- Patrón de enlace extendido (`::after` absoluto) en lugar de envolver la card.
+- Enlace solo en el título y botón separado: opción más segura (permite seleccionar texto y evita activar el enlace al fallar el botón por unos píxeles).
+- Patrón de enlace extendido (`::after` absoluto, usado en el ejemplo `academia`): tiene el compromiso de que un clic al lado de un botón abre el enlace y bloquea la selección de texto.
 - Nombre del botón: texto visible al principio + contexto oculto.
 - `order`, `row-reverse` y colocación en grid cambian lo visual, no la lectura.
 

@@ -41,11 +41,11 @@ export const slides = [
       </li>
     </ul>
   </Fragment>,
-  <Fragment key="3.2-situacion">
-    <SlideTitle kind="situacion">Andrés elige un curso</SlideTitle>
+  <Fragment key="3.2-situacion-elena">
+    <SlideTitle kind="situacion">Elena recorre el catálogo</SlideTitle>
     <PersonaCard
-      id="andres"
-      task="Recorre un catálogo de cursos. Quiere guardar dos para decidir después y abrir el destacado."
+      id="elena"
+      task="Recorre los cursos con su lector de pantalla. Quiere saltar rápido de uno a otro y guardar dos para después."
     />
     <ExampleLinks slug="academia" task="recorrer el catálogo" />
   </Fragment>,
@@ -55,8 +55,8 @@ export const slides = [
       {'<span class="card__titulo">Excel desde cero</span>'}
     </Code>
     <p>
-      <strong>Qué le pasa:</strong> Andrés no lo nota. Elena sí: su lector no
-      puede saltar de curso en curso y tiene que oír cada card entera.
+      <strong>Qué le pasa a Elena:</strong> su lector no puede saltar de curso
+      en curso por encabezados y tiene que oír cada card entera.
     </p>
   </Fragment>,
   <Fragment key="3.2-solucion-titulo">
@@ -82,22 +82,43 @@ export const slides = [
       }
     </Code>
     <p>
-      <strong>Qué le pasa a Andrés:</strong> el foco se para en el enlace y
-      luego en el botón de dentro. Y los cuatro botones se llaman igual:
-      «Guardar».
+      <strong>Qué le pasa a Elena:</strong> el enlace anuncia toda la card
+      entera como un texto gigante (botón incluido). Y los cuatro botones se
+      anuncian igual: «Guardar», sin decir qué curso.
     </p>
   </Fragment>,
   <Fragment key="3.2-solucion-anidado">
-    <SlideTitle kind="solucion">Enlace en el título, botón al lado</SlideTitle>
+    <SlideTitle kind="solucion">
+      Enlace en el título y botón separado
+    </SlideTitle>
     <Code tone="solucion" caption="Así se arregla">
       {
-        '<h2><a class="card__enlace" href="/cursos/excel">Excel…</a></h2>\n<button>Guardar\n  <span class="visually-hidden">Excel desde cero</span>\n</button>\n\n.card { position: relative; }\n.card__enlace::after { position: absolute; inset: 0; content: ""; }'
+        '<h2><a href="/cursos/excel">Excel desde cero</a></h2>\n<p>12 horas · En línea</p>\n<button>Guardar\n  <span class="visually-hidden">Excel desde cero</span>\n</button>'
       }
     </Code>
-    <p>
-      Ahora son dos controles separados y cada uno tiene su nombre. El CSS hace
-      que toda la card siga respondiendo al clic.
-    </p>
+    <ul>
+      <li>
+        El enlace anuncia solo el título del curso y cada botón incluye el curso
+        en su nombre.
+      </li>
+      <li>
+        Dejar el enlace <strong>solo en el título</strong> es lo más seguro:
+        permite seleccionar texto y evita clics por error junto al botón.
+      </li>
+      <li>
+        Si diseño pide toda la card clicable con <code>::after</code> (como en
+        el ejemplo), alguien con temblor como Andrés puede activar el enlace al
+        fallar el botón por unos píxeles.
+      </li>
+    </ul>
+  </Fragment>,
+  <Fragment key="3.2-situacion-andres">
+    <SlideTitle kind="situacion">Andrés busca el curso destacado</SlideTitle>
+    <PersonaCard
+      id="andres"
+      task="Quiere abrir el curso destacado que ve primero en la cuadrícula usando el teclado."
+    />
+    <ExampleLinks slug="academia" task="recorrer el catálogo" />
   </Fragment>,
   <Fragment key="3.2-error-orden">
     <SlideTitle kind="error">
