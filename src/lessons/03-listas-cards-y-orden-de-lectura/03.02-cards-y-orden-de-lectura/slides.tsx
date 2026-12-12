@@ -106,9 +106,9 @@ export const slides = [
         permite seleccionar texto y evita clics por error junto al botón.
       </li>
       <li>
-        Si diseño pide toda la card clicable con <code>::after</code> (como en
-        el ejemplo), alguien con temblor como Andrés puede activar el enlace al
-        fallar el botón por unos píxeles.
+        Evita estirar el enlace sobre toda la card con <code>::after</code> si
+        hay botones: alguien con temblor como Andrés puede abrir el enlace al
+        fallar «Guardar» por unos píxeles.
       </li>
     </ul>
   </Fragment>,

@@ -18,7 +18,7 @@
 | Error | Qué les pasa | Solución |
 | --- | --- | --- |
 | Título en un `span` | Elena no puede saltar de card en card | `<h2>` con el enlace dentro |
-| Toda la card es un enlace con un botón dentro | Controles anidados; Elena oye toda la card como un enlace y cuatro «Guardar» iguales | Enlace solo en el título y botón hermano con nombre completo (`::after` solo si diseño exige toda la card clicable, sabiendo que puede provocar clics accidentales junto al botón) |
+| Toda la card es un enlace con un botón dentro | Controles anidados; Elena oye toda la card como un enlace y cuatro «Guardar» iguales | Enlace solo en el título y botón hermano con nombre completo (evitando `::after` sobre toda la card si hay botones) |
 | Destacado al final del HTML, subido con `order` | Andrés ve el destacado primero, pero con Tab llega al final | Orden del DOM = orden visual |
 
 ## Ejemplo
@@ -34,8 +34,8 @@
 ## Conceptos clave
 
 - Colección de cards = lista; cada card = encabezado + información + acciones.
-- Enlace solo en el título y botón separado: opción más segura (permite seleccionar texto y evita activar el enlace al fallar el botón por unos píxeles).
-- Patrón de enlace extendido (`::after` absoluto, usado en el ejemplo `academia`): tiene el compromiso de que un clic al lado de un botón abre el enlace y bloquea la selección de texto.
+- Enlace solo en el título y botón separado (como en `academia/arreglo/`): permite seleccionar texto y evita activar el enlace al fallar el botón por unos píxeles.
+- Límite del patrón `::after` absoluto sobre toda la card: un clic al lado de un botón abre el enlace y bloquea la selección de texto.
 - Nombre del botón: texto visible al principio + contexto oculto.
 - `order`, `row-reverse` y colocación en grid cambian lo visual, no la lectura.
 

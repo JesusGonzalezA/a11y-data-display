@@ -41,10 +41,10 @@
 
 ## 7. Solución · Enlace en el título y botón separado
 
-- Dos controles hermanos en el HTML: enlace corto en el título y botón «Guardar» fuera del enlace
+- Dos controles hermanos en el HTML: enlace corto en el título y botón «Guardar» fuera del enlace (así lo hace la versión arreglada de `academia`)
 - Nombre del botón: «Guardar Excel desde cero» con texto oculto visualmente (el visible «Guardar» sigue al principio del nombre: control por voz) y estado `aria-pressed`
 - Opción más segura: dejar el enlace solo en el título para que nadie dispare el enlace por error y se pueda seleccionar el texto
-- Compromiso del ejemplo `academia`: usa `::after` con `position: absolute; inset: 0` para hacer toda la card clicable (`z-index: 1` en el botón). Límite real: si alguien con temblor como Andrés falla el botón por unos píxeles y pulsa al lado, navega al curso sin querer; además impide arrastrar texto. Solo usarlo si es requisito de diseño y separando bien las áreas clicables
+- Por qué evitar `::after` sobre toda la card si hay botones: si alguien con temblor como Andrés falla «Guardar» por unos píxeles y pulsa al lado, navega al curso sin querer; además impide arrastrar texto
 
 ## 8. Situación · Andrés busca el curso destacado
 
