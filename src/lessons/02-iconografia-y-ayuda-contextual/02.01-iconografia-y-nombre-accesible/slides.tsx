@@ -60,6 +60,7 @@ export const slides = [
       id="manuel"
       task="Revisa sus envíos y quiere saber cuál tiene una incidencia sin depender del color."
     />
+    <ExampleLinks slug="envios" task="comprobar el uso del color" />
   </Fragment>,
   <Fragment key="2.1-error-estado">
     <SlideTitle kind="error">El estado es solo un círculo de color</SlideTitle>
@@ -112,6 +113,7 @@ export const slides = [
       id="elena"
       task="Quiere recorrer sus envíos con el lector de pantalla, copiar el número de seguimiento y descargar la etiqueta."
     />
+    <ExampleLinks slug="envios" task="revisar los envíos" />
   </Fragment>,
   <Fragment key="2.1-error-decorativo">
     <SlideTitle kind="error">

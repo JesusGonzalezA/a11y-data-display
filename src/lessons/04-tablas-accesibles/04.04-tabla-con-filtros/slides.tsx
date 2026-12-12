@@ -29,6 +29,7 @@ export const slides = [
       id="lucia"
       task="Busca ofertas de diseño en remoto. Si no hay, quiere volver a verlas todas sin empezar de cero."
     />
+    <ExampleLinks slug="empleo" task="filtrar las ofertas" />
   </Fragment>,
   <Fragment key="4.4-error-etiquetas">
     <SlideTitle kind="error">El placeholder hace de etiqueta</SlideTitle>

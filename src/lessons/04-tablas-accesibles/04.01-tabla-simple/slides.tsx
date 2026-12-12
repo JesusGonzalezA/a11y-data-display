@@ -57,6 +57,7 @@ export const slides = [
       id="elena"
       task="Busca cuánto pagó por un pedido que devolvió. Recorre la tabla celda a celda con su lector."
     />
+    <ExampleLinks slug="pedidos" task="consultar los pedidos" />
   </Fragment>,
   <Fragment key="4.1-error-encabezados">
     <SlideTitle kind="error">Una tabla sin título ni encabezados</SlideTitle>

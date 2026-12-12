@@ -46,6 +46,7 @@ export const slides = [
       id="elena"
       task="Compara tarifas de fibra. Busca la más barata que tenga televisión y no tenga permanencia."
     />
+    <ExampleLinks slug="tarifas" task="comparar las tarifas" />
   </Fragment>,
   <Fragment key="4.2-error-filas">
     <SlideTitle kind="error">La primera columna no son encabezados</SlideTitle>

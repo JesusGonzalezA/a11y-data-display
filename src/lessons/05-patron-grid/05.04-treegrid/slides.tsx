@@ -62,6 +62,7 @@ export const slides = [
       id="elena"
       task="Quiere abrir la carpeta «Diseño», ver qué archivos hay dentro y consultar quién los ha actualizado."
     />
+    <ExampleLinks slug="carpetas" task="explorar las carpetas del proyecto" />
   </Fragment>,
   <Fragment key="5.4-error-jerarquia">
     <SlideTitle kind="error">La jerarquía solo se ve por la sangría</SlideTitle>

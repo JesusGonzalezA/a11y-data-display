@@ -58,6 +58,7 @@ export const slides = [
       id="andres"
       task="Quiere reservar una pista de pádel a las 12:00. Después quiere ir a «Ver mis reservas»."
     />
+    <ExampleLinks slug="pistas" task="reservar una pista" />
   </Fragment>,
   <Fragment key="5.2-error-paradas">
     <SlideTitle kind="error">Veinte paradas de Tab</SlideTitle>

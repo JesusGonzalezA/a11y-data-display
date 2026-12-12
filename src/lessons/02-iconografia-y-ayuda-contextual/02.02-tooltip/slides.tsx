@@ -61,6 +61,7 @@ export const slides = [
       id="andres"
       task="Quiere archivar un mensaje y saber si puede recuperar lo que tira a la papelera. No reconoce todos los iconos."
     />
+    <ExampleLinks slug="correo" task="usar la barra del correo" />
   </Fragment>,
   <Fragment key="2.2-error-foco">
     <SlideTitle kind="error">El tooltip solo aparece con el ratón</SlideTitle>

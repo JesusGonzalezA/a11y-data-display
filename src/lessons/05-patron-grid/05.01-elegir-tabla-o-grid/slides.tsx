@@ -63,6 +63,7 @@ export const slides = [
       id="andres"
       task="Consulta el horario de clases. Después quiere llegar al enlace para reservar."
     />
+    <ExampleLinks slug="horario" task="consultar el horario" />
   </Fragment>,
   <Fragment key="5.1-error-paradas">
     <SlideTitle kind="error">Cada celda es una parada de Tab</SlideTitle>

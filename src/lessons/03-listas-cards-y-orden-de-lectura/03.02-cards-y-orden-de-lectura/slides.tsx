@@ -47,6 +47,7 @@ export const slides = [
       id="andres"
       task="Recorre un catálogo de cursos. Quiere guardar dos para decidir después y abrir el destacado."
     />
+    <ExampleLinks slug="academia" task="recorrer el catálogo" />
   </Fragment>,
   <Fragment key="3.2-error-titulo">
     <SlideTitle kind="error">El título solo lo parece</SlideTitle>

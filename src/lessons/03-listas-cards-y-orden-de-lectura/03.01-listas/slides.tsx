@@ -68,6 +68,7 @@ export const slides = [
       id="elena"
       task="Mira la ficha de una casa rural. Quiere saber qué ofrece, cómo se llega y a qué hora puede entrar."
     />
+    <ExampleLinks slug="casa-rural" task="leer la ficha" />
   </Fragment>,
   <Fragment key="3.1-error-ul">
     <SlideTitle kind="error">Los servicios son párrafos sueltos</SlideTitle>

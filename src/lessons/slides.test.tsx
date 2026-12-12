@@ -8,6 +8,7 @@ import {
   localExampleSlugs,
   localExamplesBase,
 } from '../routes'
+import { SlideFrame } from '../slides/CourseSlides'
 import { courseLessons } from './lessonRegistry'
 
 describe('Diapositivas del curso', () => {
@@ -54,8 +55,57 @@ describe('Diapositivas del curso', () => {
         expect(allHrefs, lesson.number).toContain(
           exampleUrl(lesson.example.slug, true),
         )
+
+        const situationSlides = rendered.filter(
+          (item) => item.kind === 'Situación',
+        )
+        expect(situationSlides.length, lesson.number).toBeGreaterThan(0)
+        for (const item of situationSlides) {
+          expect(item.hrefs, lesson.number).toContain(
+            exampleUrl(lesson.example.slug),
+          )
+          expect(item.hrefs, lesson.number).toContain(
+            exampleUrl(lesson.example.slug, true),
+          )
+        }
       }
     }
+  })
+
+  it('el marco de cada slide muestra enlaces accesibles a las dos versiones cuando la lección tiene ejemplo', async () => {
+    const example = {
+      slug: 'correo' as const,
+      name: 'Barra de acciones de un correo web',
+    }
+    const { container, unmount } = render(
+      <main>
+        <SlideFrame
+          moduleNumber={2}
+          moduleTitle="Iconografía y ayuda contextual"
+          example={example}
+        >
+          <p>Contenido</p>
+        </SlideFrame>
+      </main>,
+    )
+
+    expect(
+      screen.getByRole('link', { name: /Con barreras.*correo web/i }),
+    ).toHaveAttribute('href', exampleUrl('correo'))
+    expect(
+      screen.getByRole('link', { name: /Arreglada.*correo web/i }),
+    ).toHaveAttribute('href', exampleUrl('correo', true))
+    expect(await axe(container)).toHaveNoViolations()
+    unmount()
+
+    render(
+      <main>
+        <SlideFrame moduleNumber={1} moduleTitle="Introducción">
+          <p>Sin ejemplo</p>
+        </SlideFrame>
+      </main>,
+    )
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 
   it('la bienvenida enlaza el sitio externo de ejemplos sin mencionar herramientas retiradas', () => {

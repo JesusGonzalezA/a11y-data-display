@@ -2,8 +2,8 @@ import { Deck, Slide } from '@revealjs/react'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { BrandMark } from '../brand/BrandMark'
 import { course } from '../course'
-import { courseModules } from '../lessons/lessonRegistry'
-import { lessonAnchor, moduleAnchor, portalUrl } from '../routes'
+import { courseModules, type LessonExample } from '../lessons/lessonRegistry'
+import { exampleUrl, lessonAnchor, moduleAnchor, portalUrl } from '../routes'
 import { canvasHeight, canvasWidthFor } from './canvas'
 import 'reveal.js/dist/reveal.css'
 import 'reveal.js/dist/theme/white.css'
@@ -93,6 +93,7 @@ export function CourseSlides() {
                   moduleNumber={module.number}
                   moduleTitle={module.title}
                   cover={index === 0}
+                  example={lesson.example}
                 >
                   <div className="lesson-slide">
                     {index === 0 ? (
@@ -138,15 +139,17 @@ function CoverTitle({ title }: { title: string }) {
  * curso, barra inferior con el módulo. Es decorativo: el lector de pantalla
  * ya recibe el título de cada slide.
  */
-function SlideFrame({
+export function SlideFrame({
   moduleNumber,
   moduleTitle,
   cover = false,
+  example,
   children,
 }: {
   moduleNumber: number
   moduleTitle: string
   cover?: boolean
+  example?: LessonExample
   children: ReactNode
 }) {
   return (
@@ -164,15 +167,40 @@ function SlideFrame({
         </span>
       </div>
       <div className="slide-frame__body">{children}</div>
-      <div
-        className="slide-frame__bar slide-frame__bar--bottom"
-        aria-hidden="true"
-      >
-        <span className="slide-frame__cell slide-frame__cell--module">
+      <div className="slide-frame__bar slide-frame__bar--bottom">
+        <span
+          className="slide-frame__cell slide-frame__cell--module"
+          aria-hidden="true"
+        >
           Módulo {moduleNumber}
         </span>
-        <span className="slide-frame__cell">{moduleTitle}</span>
-        <span className="slide-frame__cell slide-frame__cell--end" />
+        <span className="slide-frame__cell" aria-hidden="true">
+          {moduleTitle}
+        </span>
+        {example && (
+          <div className="slide-frame__cell slide-frame__cell--examples">
+            <a
+              className="slide-frame__example-link slide-frame__example-link--barrier"
+              href={exampleUrl(example.slug)}
+            >
+              <span aria-hidden="true">✕ </span>
+              Con barreras
+              <span className="visually-hidden">: {example.name}</span>
+            </a>
+            <a
+              className="slide-frame__example-link slide-frame__example-link--fixed"
+              href={exampleUrl(example.slug, true)}
+            >
+              <span aria-hidden="true">✓ </span>
+              Arreglada
+              <span className="visually-hidden">: {example.name}</span>
+            </a>
+          </div>
+        )}
+        <span
+          className="slide-frame__cell slide-frame__cell--end"
+          aria-hidden="true"
+        />
       </div>
     </div>
   )

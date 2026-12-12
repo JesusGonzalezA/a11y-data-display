@@ -28,6 +28,7 @@ export const slides = [
       id="andres"
       task="Busca a su hermana en la clasificación de una carrera. Quiere ordenarla por nombre y después por tiempo."
     />
+    <ExampleLinks slug="carrera" task="ordenar la clasificación" />
   </Fragment>,
   <Fragment key="4.3-error-control">
     <SlideTitle kind="error">El encabezado solo responde al ratón</SlideTitle>

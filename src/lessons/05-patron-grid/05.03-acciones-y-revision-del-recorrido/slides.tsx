@@ -28,6 +28,7 @@ export const slides = [
       id="andres"
       task="Tiene seis revistas. Quiere dar de baja dos y seguir revisando la lista."
     />
+    <ExampleLinks slug="suscripciones" task="dar de baja una revista" />
   </Fragment>,
   <Fragment key="5.3-error-celda">
     <SlideTitle kind="error">La celda y su botón son dos paradas</SlideTitle>
