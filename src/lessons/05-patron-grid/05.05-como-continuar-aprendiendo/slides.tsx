@@ -3,7 +3,7 @@ import { portalUrl } from '../../../routes'
 import { SlideTitle } from '../../../slides/parts'
 
 export const slides = [
-  <Fragment key="5.4-repaso">
+  <Fragment key="5.5-repaso">
     <SlideTitle kind="leccion">Cómo continuar aprendiendo</SlideTitle>
     <p>Primero, un repaso: qué necesita cada persona y cómo se lo damos.</p>
     <table className="summary-table">
@@ -38,7 +38,7 @@ export const slides = [
       </tbody>
     </table>
   </Fragment>,
-  <Fragment key="5.4-estructuras">
+  <Fragment key="5.5-estructuras">
     <SlideTitle kind="resumen">Qué estructura elegir</SlideTitle>
     <table className="summary-table">
       <thead>
@@ -74,11 +74,15 @@ export const slides = [
           <th scope="row">Muchas celdas en las que actuar</th>
           <td>Un grid. Solo si hace falta.</td>
         </tr>
+        <tr>
+          <th scope="row">Datos en niveles con columnas</th>
+          <td>Un treegrid, solo si se pliegan filas.</td>
+        </tr>
       </tbody>
     </table>
     <p>Elige por lo que la persona quiere hacer, no por el aspecto.</p>
   </Fragment>,
-  <Fragment key="5.4-cursos">
+  <Fragment key="5.5-cursos">
     <SlideTitle kind="resumen">Cursos para profundizar</SlideTitle>
     <ul>
       <li>

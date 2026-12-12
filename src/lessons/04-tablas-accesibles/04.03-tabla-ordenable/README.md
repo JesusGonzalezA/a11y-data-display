@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | `onclick` en el `th` | Andrés no puede ordenar con teclado | `<button>` dentro del `<th>` |
 | Dirección solo con una flecha | Elena no sabe qué columna manda | `aria-sort` en el `th` ordenado; flecha `aria-hidden`; caption que explica |
-| Filas que cambian sin aviso | Nadie confirma que ha ocurrido algo | `role="status"` con columna y sentido |
+| Filas que cambian sin aviso | Nadie confirma que ha ocurrido algo | Región viva (`role="status"`, educada) existente en el DOM con columna y sentido |
 
 ## Ejemplo
 
@@ -32,9 +32,11 @@
 
 ## Conceptos clave
 
-- Control (botón en `th`) · estado (`aria-sort`, una columna) · resultado (mensaje de estado).
+- Control (botón en `th`) · estado (`aria-sort`, una columna) · resultado (región viva `role="status"`).
 - El foco se queda en el botón.
-- El anuncio del cambio de `aria-sort` no es uniforme entre lectores: por eso el mensaje.
+- Una región viva (`aria-live="polite"`, implícito en `role="status"`) vigila cambios de texto y los anuncia al terminar la frase actual sin mover el foco ni interrumpir como haría `role="alert"`.
+- El contenedor debe existir ya en el DOM antes de ordenar y actualizar la frase completa para evitar anuncios parciales.
+- El anuncio del cambio de `aria-sort` no es uniforme entre lectores: por eso la región viva.
 
 ## Pruebas
 

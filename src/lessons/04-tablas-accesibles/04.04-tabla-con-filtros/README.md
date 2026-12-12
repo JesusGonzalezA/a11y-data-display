@@ -19,8 +19,8 @@
 | --- | --- | --- |
 | Placeholder y primera opción como etiqueta | Olvida qué filtra cada campo | `<label>` visible; «Todas» como valor |
 | El foco salta al título de resultados en cada cambio | Pierde lo que escribe; Elena salta de sitio | Foco estable en el filtro |
-| Sin recuento | No sabe cuántas ofertas quedan | `role="status"`: «Mostrando 3 de 8 ofertas.» |
-| Tabla vacía sin explicación | Cree que la página falla; tiene que deshacer a mano | Mensaje con los filtros + «Quitar los filtros» y foco al buscador |
+| Sin recuento | No sabe cuántas ofertas quedan | Región viva `role="status"` (`aria-live="polite"`) fija en el DOM: «Mostrando 3 de 8 ofertas.» |
+| Tabla vacía sin explicación | Cree que la página falla; tiene que deshacer a mano | Misma región viva con los filtros + «Quitar los filtros» y foco al buscador |
 
 ## Ejemplo
 
@@ -35,8 +35,8 @@
 ## Conceptos clave
 
 - Filtrar no es navegar: foco estable y resultado anunciado (WCAG 3.2.2, 4.1.3).
-- Recuento «N de M» visible y en región de estado.
-- Estado vacío = explicación + salida en un paso.
+- Región viva (`role="status"`, educada) ya presente en el DOM, reemplazando la frase entera «N de M» (con *debounce* o botón «Aplicar» si filtra al escribir).
+- Estado vacío = explicación en la misma región viva + salida en un paso.
 - Si el control con foco desaparece, mover el foco a un sitio con sentido.
 
 ## Pruebas

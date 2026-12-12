@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { contentBase, slidesBase } from './routes'
+import { contentBase, localExamplesBase, slidesBase } from './routes'
 
 const root = document.getElementById('root')
 
@@ -11,14 +11,18 @@ if (!root) {
 const { pathname } = window.location
 const startsWith = (base: string) => `${pathname}/`.startsWith(base)
 
-// Cada superficie carga solo sus estilos: el portal y contenido no heredan Reveal.
-const surface = startsWith(slidesBase)
-  ? import('./slides/SlidesApp').then(({ SlidesApp }) => <SlidesApp />)
-  : startsWith(contentBase)
-    ? import('./content/ContentApp').then(({ ContentApp }) => (
-        <ContentApp pathname={pathname} />
-      ))
-    : import('./portal/PortalApp').then(({ PortalApp }) => <PortalApp />)
+// Cada superficie carga solo sus estilos: el portal, ejemplos y contenido no heredan Reveal.
+const surface = startsWith(localExamplesBase)
+  ? import('./examples/LocalExamplesApp').then(({ LocalExamplesApp }) => (
+      <LocalExamplesApp pathname={pathname} />
+    ))
+  : startsWith(slidesBase)
+    ? import('./slides/SlidesApp').then(({ SlidesApp }) => <SlidesApp />)
+    : startsWith(contentBase)
+      ? import('./content/ContentApp').then(({ ContentApp }) => (
+          <ContentApp pathname={pathname} />
+        ))
+      : import('./portal/PortalApp').then(({ PortalApp }) => <PortalApp />)
 
 surface.then((element) => {
   createRoot(root).render(<StrictMode>{element}</StrictMode>)

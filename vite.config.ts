@@ -41,6 +41,8 @@ function staticRoutes(): Plugin {
         '404.html',
         'diapositivas/index.html',
         'contenido/index.html',
+        'ejemplos/carpetas/index.html',
+        'ejemplos/carpetas/arreglo/index.html',
         ...contentRoutes(),
       ]
       for (const route of routes) {

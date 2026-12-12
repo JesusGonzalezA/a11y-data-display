@@ -80,8 +80,11 @@ describe('Contenido del curso', () => {
 
   it('no conserva enlaces antiguos a ejemplos locales en los Markdown', () => {
     for (const page of contentPages) {
-      expect(page.markdown, page.file).not.toContain('/ejemplos/')
       expect(page.markdown, page.file).not.toContain('?arreglo=1')
+      const matches = page.markdown.matchAll(/\/ejemplos\/([^/)\s]+)/g)
+      for (const match of matches) {
+        expect(match[1], page.file).toBe('carpetas')
+      }
     }
   })
 

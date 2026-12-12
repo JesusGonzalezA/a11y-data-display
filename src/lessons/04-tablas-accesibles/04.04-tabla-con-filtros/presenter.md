@@ -38,9 +38,10 @@
 ## 6. Solución · El foco se queda; el resultado se anuncia
 
 - Foco estable en el filtro · la persona decide cuándo ir a la tabla
-- `role="status"` (polite) con el recuento · WCAG 4.1.3
-- La región debe existir antes de cambiar el texto
-- En listas largas o búsquedas en servidor: esperar a que termine de escribir (debounce) para no anunciar cada letra
+- Región viva (*live region*) `role="status"` (`aria-live="polite"` + `aria-atomic="true"`, WCAG 4.1.3): anuncia el recuento sin mover el foco ni interrumpir (no usar `role="alert"`)
+- Regla DOM primero: la región debe existir en el DOM antes de cambiar el texto; nunca ocultarla con `display: none` porque deja de anunciar
+- Reemplazar la frase completa («Mostrando 3 de 8 ofertas») para evitar anuncios parciales
+- En listas largas o búsquedas en servidor: aplicar *debounce* (~500–800 ms) en JavaScript para no anunciar cada letra (no confiar en `aria-busy`, solo lo respeta JAWS)
 - Alternativa válida: botón «Aplicar filtros» y entonces sí, anunciar o mover el foco al resultado, porque lo pidió
 - [Ejemplo: con arreglo y lector, escribir «diseñadora» → «Mostrando 1 de 8 ofertas»]
 
@@ -52,7 +53,7 @@
 
 ## 8. Solución · Explicar y ofrecer una salida
 
-- Mensaje con los filtros activos dentro de la región de estado
+- Reutilizar la misma región viva `role="status"` para anunciar que no hay coincidencias con los filtros activos
 - Sugerencia concreta + botón «Quitar los filtros»
 - Gestión del foco: el botón desaparece al pulsarlo → foco al buscador (si no, se pierde en el `body`)
 - > «Si el elemento con foco desaparece, decide tú adónde va el foco.»

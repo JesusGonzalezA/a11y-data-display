@@ -98,7 +98,7 @@ añadir slides de tipo «Lección» con conceptos previos y cerrar con un «Resu
   Conceptos clave, Pruebas (automatizadas en el repositorio externo y manuales
   pendientes) y Fuentes. Sin prosa larga ni duplicar las slides.
 
-Las lecciones de introducción y cierre (1.1, 1.2 y 5.4) no tienen persona ni
+Las lecciones de introducción y cierre (1.1, 1.2 y 5.5) no tienen persona ni
 ejemplo: usan slides `leccion` y `resumen`.
 
 ## Páginas de ejemplo externas

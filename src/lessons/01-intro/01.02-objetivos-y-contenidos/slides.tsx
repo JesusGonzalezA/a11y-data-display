@@ -51,8 +51,8 @@ export const slides = [
         <strong>Tablas accesibles:</strong> encabezados, ordenación y filtros.
       </li>
       <li>
-        <strong>Patrón grid:</strong> cuándo hace falta y cómo se usa con
-        teclado.
+        <strong>Patrón grid:</strong> cuándo hace falta, cómo se usa con teclado
+        y el treegrid.
       </li>
     </ol>
     <p>

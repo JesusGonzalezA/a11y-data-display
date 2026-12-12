@@ -1,22 +1,14 @@
 import { render, screen } from '@testing-library/react'
 import { axe } from 'jest-axe'
 import { describe, expect, it } from 'vitest'
-import { examplesBase, exampleUrl } from '../routes'
+import {
+  examplesBase,
+  exampleUrl,
+  externalExampleSlugs,
+  localExampleSlugs,
+  localExamplesBase,
+} from '../routes'
 import { courseLessons } from './lessonRegistry'
-
-const knownSlugs = new Set([
-  'envios',
-  'correo',
-  'casa-rural',
-  'academia',
-  'pedidos',
-  'tarifas',
-  'carrera',
-  'empleo',
-  'horario',
-  'pistas',
-  'suscripciones',
-])
 
 describe('Diapositivas del curso', () => {
   it('cada slide tiene tipo, título, no muestra tiempos y pasa axe', async () => {
@@ -86,14 +78,26 @@ describe('Diapositivas del curso', () => {
         .filter((href): href is string => href !== null)
 
       for (const href of hrefs) {
-        expect(href, lesson.number).not.toContain('/ejemplos/')
         expect(href, lesson.number).not.toContain('?arreglo=1')
+        if (href.startsWith(localExamplesBase)) {
+          const path = href.slice(localExamplesBase.length)
+          const slug = path.split('/')[0]
+          expect(
+            (localExampleSlugs as Set<string>).has(slug),
+            `${lesson.number}: ${href}`,
+          ).toBe(true)
+        } else {
+          expect(href, lesson.number).not.toContain('/ejemplos/')
+        }
         if (href.startsWith(examplesBase)) {
           expect(href, lesson.number).not.toContain('#modulo-')
           const path = href.slice(examplesBase.length)
           if (path !== '') {
             const slug = path.split('/')[0]
-            expect(knownSlugs.has(slug), `${lesson.number}: ${href}`).toBe(true)
+            expect(
+              (externalExampleSlugs as Set<string>).has(slug),
+              `${lesson.number}: ${href}`,
+            ).toBe(true)
           }
         }
       }

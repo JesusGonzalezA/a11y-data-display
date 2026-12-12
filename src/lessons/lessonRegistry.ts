@@ -13,7 +13,8 @@ import { slides as filterSlides } from './04-tablas-accesibles/04.04-tabla-con-f
 import { slides as tableOrGridSlides } from './05-patron-grid/05.01-elegir-tabla-o-grid/slides'
 import { slides as gridNavigationSlides } from './05-patron-grid/05.02-navegacion-y-gestion-del-foco/slides'
 import { slides as gridActionsSlides } from './05-patron-grid/05.03-acciones-y-revision-del-recorrido/slides'
-import { slides as closingSlides } from './05-patron-grid/05.04-como-continuar-aprendiendo/slides'
+import { slides as treegridSlides } from './05-patron-grid/05.04-treegrid/slides'
+import { slides as closingSlides } from './05-patron-grid/05.05-como-continuar-aprendiendo/slides'
 
 export interface LessonExample {
   slug: ExampleSlug
@@ -197,8 +198,18 @@ export const courseModules: CourseModule[] = [
       },
       {
         number: '5.4',
+        title: 'Treegrid: filas jerárquicas que se pliegan y despliegan',
+        folder: '05.04-treegrid',
+        slides: treegridSlides,
+        example: {
+          slug: 'carpetas',
+          name: 'Documentos de un proyecto en carpetas',
+        },
+      },
+      {
+        number: '5.5',
         title: 'Cómo continuar aprendiendo',
-        folder: '05.04-como-continuar-aprendiendo',
+        folder: '05.05-como-continuar-aprendiendo',
         slides: closingSlides,
       },
     ],

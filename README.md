@@ -28,7 +28,7 @@ iconos, tooltips, listas, cards, tablas y grids. Publicado en
 | [2. Iconografía y ayuda contextual](./src/lessons/02-iconografia-y-ayuda-contextual/README.md) | 2.1 Iconografía: significado y nombre accesible · 2.2 Tooltip: ayuda contextual y límites | [`envios`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/envios/), [`correo`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/correo/) |
 | [3. Listas, cards y orden de lectura](./src/lessons/03-listas-cards-y-orden-de-lectura/README.md) | 3.1 Listas · 3.2 Cards | [`casa-rural`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/casa-rural/), [`academia`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/academia/) |
 | [4. Tablas accesibles](./src/lessons/04-tablas-accesibles/README.md) | 4.1 Tabla simple · 4.2 Tabla con doble eje · 4.3 Tabla ordenable · 4.4 Tabla con filtros | [`pedidos`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/pedidos/), [`tarifas`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/tarifas/), [`carrera`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/carrera/), [`empleo`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/empleo/) |
-| [5. Patrón grid](./src/lessons/05-patron-grid/README.md) | 5.1 Tabla o grid · 5.2 Navegación y foco · 5.3 Acciones en las celdas · 5.4 Cómo continuar aprendiendo | [`horario`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/horario/), [`pistas`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/pistas/), [`suscripciones`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/suscripciones/) |
+| [5. Patrón grid](./src/lessons/05-patron-grid/README.md) | 5.1 Tabla o grid · 5.2 Navegación y foco · 5.3 Acciones en las celdas · 5.4 Treegrid · 5.5 Cómo continuar aprendiendo | [`horario`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/horario/), [`pistas`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/pistas/), [`suscripciones`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/suscripciones/), `carpetas` (local) |
 
 Temario original: [issue #1](https://github.com/JesusGonzalezA/a11y-data-display/issues/1).
 
@@ -67,9 +67,11 @@ superficies locales y del despliegue externo de ejemplos.
 
 ## Páginas de ejemplo
 
-Las webs de ejemplo viven en
+Las webs de ejemplo principales viven en
 [weAAAre/curso-presentacion-de-datos-accesible](https://github.com/weAAAre/curso-presentacion-de-datos-accesible)
 y se publican en <https://weaaare.github.io/curso-presentacion-de-datos-accesible/>.
+El ejemplo de la lección 5.4 (`carpetas`) se sirve localmente en este repositorio
+en `/ejemplos/carpetas/` y `/ejemplos/carpetas/arreglo/`.
 
 Cada página es una web ficticia que se sirve en `/<slug>/` con sus barreras y en
 `/<slug>/arreglo/` ya arreglada, sin barras ni avisos del curso en pantalla, para

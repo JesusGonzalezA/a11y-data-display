@@ -73,15 +73,24 @@ export const slides = [
       El foco se queda; el resultado se anuncia
     </SlideTitle>
     <Code tone="solucion" caption="Así se arregla">
-      {'<p role="status">\n  Mostrando 3 de 8 ofertas.\n</p>'}
+      {
+        '<!-- Contenedor fijo en el DOM; solo cambia su texto -->\n<p role="status">\n  Mostrando 3 de 8 ofertas.\n</p>'
+      }
     </Code>
     <ul>
-      <li>El foco no se mueve al filtrar.</li>
       <li>
-        El mensaje se ve, y el lector lo anuncia gracias a{' '}
-        <code>role="status"</code>.
+        El foco se queda en el filtro; al cambiar el texto dentro de{' '}
+        <code>role="status"</code> (región viva <code>aria-live="polite"</code>
+        ), el lector anuncia el recuento sin interrumpir.
       </li>
-      <li>«3 de 8»: cuántas quedan y cuántas había.</li>
+      <li>
+        «3 de 8»: sustituye la frase entera para que el lector diga cuántas
+        quedan y cuántas había.
+      </li>
+      <li>
+        Si filtra al escribir, usa una pausa breve (<em>debounce</em>) o un
+        botón «Aplicar» para no anunciar cada letra.
+      </li>
     </ul>
   </Fragment>,
   <Fragment key="4.4-error-vacio">
@@ -102,7 +111,10 @@ export const slides = [
       }
     </Code>
     <ul>
-      <li>El mensaje dice qué se ha buscado.</li>
+      <li>
+        La misma región viva <code>role="status"</code> anuncia que no hay
+        resultados y qué se ha buscado.
+      </li>
       <li>«Quitar los filtros» lo recupera todo en un paso.</li>
       <li>Después, el foco vuelve al buscador.</li>
     </ul>

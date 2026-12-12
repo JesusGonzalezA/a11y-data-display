@@ -94,14 +94,29 @@ export const slides = [
     </p>
   </Fragment>,
   <Fragment key="4.3-solucion-anuncio">
-    <SlideTitle kind="solucion">Un mensaje de estado breve</SlideTitle>
+    <SlideTitle kind="solucion">
+      Anunciar el orden con una región viva
+    </SlideTitle>
     <Code tone="solucion" caption="Así se arregla">
-      {'<p role="status">\n  Ordenada por nombre, de la A a la Z.\n</p>'}
+      {
+        '<!-- Existe en el DOM antes de ordenar -->\n<p role="status">\n  Ordenada por nombre, de la A a la Z.\n</p>'
+      }
     </Code>
     <ul>
-      <li>El lector lo anuncia sin mover el foco.</li>
-      <li>Se ve: también sirve a quien mira la tabla.</li>
-      <li>Es corto: columna y sentido.</li>
+      <li>
+        <code>role="status"</code> crea una <strong>región viva</strong> (
+        <em>live region</em>) educada (<code>aria-live="polite"</code>): cuando
+        cambia su texto, el lector lo anuncia al terminar su frase, sin mover el
+        foco.
+      </li>
+      <li>
+        El contenedor tiene que existir ya en el HTML antes del cambio y
+        conviene actualizar la frase entera.
+      </li>
+      <li>
+        Al ser visible y breve (columna y sentido), también ayuda a quien mira
+        la tabla.
+      </li>
     </ul>
     <ExampleLinks slug="carrera" task="ordenar la clasificación" />
   </Fragment>,

@@ -17,7 +17,7 @@
 
 ## 3. El recorrido del curso
 
-- De lo estático a lo interactivo: icono → ayuda → lista → card → tabla → tabla interactiva → grid
+- De lo estático a lo interactivo: icono → ayuda → lista → card → tabla → tabla interactiva → grid → treegrid
 - Las tablas son el corazón: casi la mitad del curso
 - El grid, al final y con cautela: solo cuando la tarea lo pide
 - Fuera: edición de celdas, selección múltiple, virtualización, hojas de cálculo, gráficos

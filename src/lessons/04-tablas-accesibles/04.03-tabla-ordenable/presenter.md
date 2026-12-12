@@ -52,10 +52,13 @@
 - Soporte desigual: algunos lectores anuncian el nuevo estado del encabezado al cambiar, otros solo cuando vuelves a él
 - Resultado: incertidumbre, se repite la acción
 
-## 8. Solución · Un mensaje de estado breve
+## 8. Solución · Anunciar el orden con una región viva
 
-- `role="status"` = región viva educada (`aria-live="polite"`) · WCAG 4.1.3 Mensajes de estado
-- Debe existir en el DOM antes de cambiar su texto
+- **Región viva** (*live region*): un contenedor que el lector de pantalla vigila para anunciar cambios dinámicos sin mover el foco
+- `role="status"` equivale a `aria-live="polite"` + `aria-atomic="true"` (WCAG 4.1.3 Mensajes de estado): espera a que el lector termine su frase
+- Por qué `role="status"` y no `role="alert"` (`assertive`): ordenar no es un error urgente, no debe interrumpir al lector
+- Regla DOM primero: el `<p role="status">` debe existir ya en el HTML antes de cambiar su texto; conviene sustituir la frase entera (en NVDA + Firefox el `aria-atomic` implícito puede anunciar solo el fragmento que cambia)
+- Complementa a `aria-sort`, cuyo cambio dinámico no lo anuncian todos los lectores
 - Visible: también útil para Lucía o quien vuelve a la página
 - No mover el foco a la tabla ni a la primera fila: Andrés quiere poder invertir con otra pulsación
 - [Ejemplo: lector activo · ordenar por nombre · escuchar el mensaje]
