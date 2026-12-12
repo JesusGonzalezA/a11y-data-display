@@ -18,7 +18,7 @@
 ## 3. Cómo funciona cada lección
 
 - Siempre el mismo recorrido: lección → persona → error → solución
-- Tres personas nos acompañan: Andrés (teclado), Elena (lector de pantalla), Lucía (atención y lectura)
+- Cuatro personas nos acompañan: Andrés (teclado), Elena (lector de pantalla), Lucía (atención y lectura) y Manuel (daltonismo)
 - > «Siempre empezamos por la persona, no por la técnica.»
 
 ## 4. Cómo usar las páginas de ejemplo

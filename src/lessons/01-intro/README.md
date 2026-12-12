@@ -14,7 +14,7 @@
 3. **Error común:** qué falla en el código y qué le pasa a esa persona.
 4. **Solución:** el cambio en el código, con enlace a la página de ejemplo.
 
-Las personas del curso (Andrés, Elena y Lucía) viven en `src/personas.ts`.
+Las personas del curso (Andrés, Elena, Lucía y Manuel) viven en `src/personas.ts`.
 
 ## Materiales
 

@@ -5,7 +5,7 @@
 ## 1. Cómo continuar aprendiendo · repaso
 
 - Recorrer la tabla persona por persona
-- Andrés: teclado y orden · Elena: lector de pantalla · Lucía: etiquetas y mensajes
+- Andrés: teclado y orden · Elena: lector de pantalla · Lucía: etiquetas y mensajes · Manuel: texto y forma además del color
 - > «Cada línea de esta tabla es una persona que ahora puede usar tus datos.»
 
 ## 2. Qué estructura elegir

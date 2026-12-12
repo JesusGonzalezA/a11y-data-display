@@ -11,7 +11,7 @@ export interface Persona {
   how: string
 }
 
-export type PersonaId = 'andres' | 'elena' | 'lucia'
+export type PersonaId = 'andres' | 'elena' | 'lucia' | 'manuel'
 
 export const personas: Record<PersonaId, Persona> = {
   andres: {
@@ -31,6 +31,12 @@ export const personas: Record<PersonaId, Persona> = {
     name: 'Lucía',
     who: 'Tiene TDAH y dislexia. Le cuesta recordar las instrucciones que desaparecen.',
     how: 'Usa ratón, teclado y móvil. Necesita etiquetas claras y que la información no desaparezca.',
+  },
+  manuel: {
+    id: 'manuel',
+    name: 'Manuel',
+    who: 'Tiene daltonismo (deuteranopía): confunde el rojo con el verde.',
+    how: 'Usa ratón y teclado. Necesita texto o formas distintas, no solo colores.',
   },
 }
 

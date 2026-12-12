@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-- Repasar lo aprendido desde las tres personas del curso.
+- Repasar lo aprendido desde las cuatro personas del curso.
 - Resumir qué estructura elegir según los datos.
 - Presentar cursos y recursos para continuar.
 
@@ -15,6 +15,7 @@
 | Andrés | Hacerlo todo con el teclado, en el orden que ve | `button`, tooltips con foco y Escape, orden del HTML, grid con una parada de Tab y flechas |
 | Elena | Que su lector le diga qué es cada dato | Texto junto a los iconos, `ul`/`ol`/`dl`, `caption`, `th scope`, `aria-sort`, `role="status"`, `aria-level` y `aria-expanded` |
 | Lucía | Saber qué está filtrando y qué ha pasado | `label` visible, recuento de resultados, «Quitar los filtros» |
+| Manuel | Entender estados sin depender del color | Texto visible y formas distintas junto al color |
 
 ## Qué estructura elegir
 

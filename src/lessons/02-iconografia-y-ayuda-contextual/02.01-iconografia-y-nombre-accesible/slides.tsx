@@ -55,10 +55,10 @@ export const slides = [
     </table>
   </Fragment>,
   <Fragment key="2.1-situacion">
-    <SlideTitle kind="situacion">Elena revisa sus envíos</SlideTitle>
+    <SlideTitle kind="situacion">Manuel busca qué envío falla</SlideTitle>
     <PersonaCard
-      id="elena"
-      task="Busca el envío que tiene un problema. Quiere copiar su número de seguimiento y descargar la etiqueta."
+      id="manuel"
+      task="Revisa sus envíos y quiere saber cuál tiene una incidencia sin depender del color."
     />
   </Fragment>,
   <Fragment key="2.1-error-estado">
@@ -69,8 +69,8 @@ export const slides = [
       }
     </Code>
     <p>
-      <strong>Qué le pasa a Elena:</strong> su lector no dice nada. No sabe qué
-      envío falla. Quien confunde el rojo y el verde, tampoco.
+      <strong>Qué le pasa a Manuel:</strong> confunde el círculo rojo con el
+      verde. Los dos parecen iguales y no sabe qué envío falla.
     </p>
   </Fragment>,
   <Fragment key="2.1-solucion-estado">
@@ -85,6 +85,33 @@ export const slides = [
       <li>El icono se oculta al lector para no repetir.</li>
       <li>Cada estado tiene su forma, no solo su color.</li>
     </ul>
+  </Fragment>,
+  <Fragment key="2.1-comprobar-color">
+    <SlideTitle kind="comprobar">
+      Simular daltonismo en Chrome DevTools
+    </SlideTitle>
+    <ol className="steps">
+      <li>
+        Abre <strong>Chrome DevTools</strong> (<kbd>F12</kbd>) y el menú de
+        comandos (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> / <kbd>Ctrl</kbd>
+        +<kbd>Shift</kbd>+<kbd>P</kbd>).
+      </li>
+      <li>
+        Escribe <code>Rendering</code> y elige <strong>Show Rendering</strong>.
+      </li>
+      <li>
+        En <strong>Emulate vision deficiencies</strong>, selecciona{' '}
+        <strong>Deuteranopia</strong>.
+      </li>
+    </ol>
+    <ExampleLinks slug="envios" task="comprobar el uso del color" />
+  </Fragment>,
+  <Fragment key="2.1-situacion-elena">
+    <SlideTitle kind="situacion">Elena revisa sus envíos</SlideTitle>
+    <PersonaCard
+      id="elena"
+      task="Quiere recorrer sus envíos con el lector de pantalla, copiar el número de seguimiento y descargar la etiqueta."
+    />
   </Fragment>,
   <Fragment key="2.1-error-decorativo">
     <SlideTitle kind="error">

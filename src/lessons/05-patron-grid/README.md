@@ -8,7 +8,7 @@
 | [5.2 Navegación por celdas y gestión del foco](./05.02-navegacion-y-gestion-del-foco/README.md) | Andrés reserva una pista | 20 paradas de Tab, flechas sin efecto, sin instrucciones → tabindex itinerante, teclas del grid, ayuda visible | [`pistas`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/pistas/) |
 | [5.3 Acciones dentro de las celdas y revisión del recorrido](./05.03-acciones-y-revision-del-recorrido/README.md) | Andrés cancela suscripciones | Foco en la celda, foco perdido, sin confirmación → foco en el botón, foco a la fila siguiente, `role="status"` | [`suscripciones`](https://weaaare.github.io/curso-presentacion-de-datos-accesible/suscripciones/) |
 | [5.4 Treegrid: filas jerárquicas que se pliegan y despliegan](./05.04-treegrid/README.md) | Elena (lector) explora carpetas | Solo sangría visual, icono sin estado, clic con ratón → `role="treegrid"`, `aria-level`, `aria-expanded`, flechas y `role="status"` | [`carpetas`](/ejemplos/carpetas/) (local) |
-| [5.5 Cómo continuar aprendiendo](./05.05-como-continuar-aprendiendo/README.md) | Repaso de las tres personas y cierre del curso | — | — |
+| [5.5 Cómo continuar aprendiendo](./05.05-como-continuar-aprendiendo/README.md) | Repaso de las cuatro personas y cierre del curso | — | — |
 
 ## Materiales
 

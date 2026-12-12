@@ -35,6 +35,11 @@ export const slides = [
           <td>Saber qué está filtrando y qué ha pasado</td>
           <td>Etiquetas visibles, recuento de resultados, una salida</td>
         </tr>
+        <tr>
+          <th scope="row">Manuel</th>
+          <td>Entender estados sin depender del color</td>
+          <td>Texto visible y formas distintas, no solo color</td>
+        </tr>
       </tbody>
     </table>
   </Fragment>,

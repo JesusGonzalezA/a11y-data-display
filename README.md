@@ -19,6 +19,7 @@ iconos, tooltips, listas, cards, tablas y grids. Publicado en
 | Andrés | Temblor en las manos; sobre todo teclado |
 | Elena | Ciega; lector de pantalla |
 | Lucía | TDAH y dislexia; necesita etiquetas claras que no desaparezcan |
+| Manuel | Daltonismo (deuteranopía); confunde rojo y verde |
 
 ## Programa
 

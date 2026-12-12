@@ -10,25 +10,25 @@
 
 ## Situación
 
-- **Persona:** Elena — ciega, usa lector de pantalla.
-- **Tarea:** saber qué envío tiene una incidencia, copiar su número y descargar la etiqueta.
+- **Personas:** Manuel — daltonismo rojo-verde (deuteranopía) — en el uso del color, y Elena — ciega, usa lector de pantalla — en las imágenes y controles.
+- **Tarea:** saber qué envío tiene una incidencia sin depender del color, copiar su número y descargar la etiqueta.
 
 ## Errores comunes → solución
 
-| Error | Qué le pasa a Elena | Solución |
+| Error | Qué les pasa | Solución |
 | --- | --- | --- |
-| Estado = círculo de color sin texto | No sabe qué envío tiene un problema (tampoco quien no distingue colores) | Texto visible del estado; icono con forma distinta y `aria-hidden` |
-| Ilustración decorativa con `alt` descriptivo | Oye «Icono de una caja de cartón» en cada encabezado | `alt=""` / `aria-hidden="true"` |
-| Botón y enlace con solo un SVG | Oye «botón», «enlace» sin acción | `aria-label` con verbo + objeto |
+| Estado = círculo de color sin texto | Manuel confunde rojo y verde (y Elena no oye nada) | Texto visible del estado; icono con forma distinta y `aria-hidden` |
+| Ilustración decorativa con `alt` descriptivo | Elena oye «Icono de una caja de cartón» en cada encabezado | `alt=""` / `aria-hidden="true"` |
+| Botón y enlace con solo un SVG | Elena oye «botón», «enlace» sin acción | `aria-label` con verbo + objeto |
 
 ## Ejemplo
 
 - Página: «Mis envíos» de Mensajería Rayo.
 - Demo:
-  1. Simular deuteranopía en devtools (Rendering) y buscar la incidencia.
+  1. En Chrome DevTools (`F12` → `Cmd/Ctrl+Shift+P` → `Rendering` → `Show Rendering`), elegir **Deuteranopia** en *Emulate vision deficiencies* y comprobar que los círculos de incidencia y entrega se confunden.
   2. Recorrer encabezados con el lector: ruido de la caja.
   3. Tab por los controles: «botón» sin nombre.
-  4. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/envios/arreglo/) y repetir.
+  4. Abrir la [versión arreglada](https://weaaare.github.io/curso-presentacion-de-datos-accesible/envios/arreglo/) y repetir con Deuteranopia y lector.
 - Código: [`src/examples/2.1-envios`](https://github.com/weAAAre/curso-presentacion-de-datos-accesible/tree/main/src/examples/2.1-envios).
 
 ## Conceptos clave
